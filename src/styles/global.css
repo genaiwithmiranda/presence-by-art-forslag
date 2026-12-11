@@ -1,0 +1,1466 @@
+/* Presence by Art
+   Uppbyggnad efter en tydlig tjänstesajt: mörk ram, vit sida, gröna block,
+   rubrik + bild, tre steg, tre tjänstekort, varannan bild och text.
+   Typsnitt: Raleway, som på deras nuvarande sajt. */
+
+:root{
+  /* Färger från presencebyart.se: vitt, svart #222, grönt #8BC34A och #468747, gult #F2D403 */
+  --green:#222222; --green-2:#000; --lime:#8BC34A; --lime-d:#468747; --yellow:#F2D403; --logo:#A8C64E; --tint:#F1F7E8;
+  --ink:#222222; --ink-2:#5F5F5F; --line:rgba(34,34,34,.14);
+  --font:"Raleway", system-ui, sans-serif;
+  --pad:clamp(1.1rem, 4vw, 4rem);
+  --gap:clamp(1.5rem, 4vw, 4.5rem);
+  --sec:clamp(4rem, 8vw, 7.5rem);
+  --r:1.25rem;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7.5 12.5 3 3 6-6.5'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;padding:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 var(--font);font-feature-settings:"lnum" 1;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.5rem, 5vw, 4.5rem)}
+h2{font-size:clamp(1.9rem, 3.4vw, 3.1rem)}
+h3{font-size:clamp(1.3rem, 1.7vw, 1.6rem);line-height:1.15}
+h1 em,h2 em,blockquote em{font-style:normal;color:var(--lime-d)}
+p{max-width:52ch;color:var(--ink-2);text-wrap:pretty}
+p + p{margin-top:1em}
+.lead{font-size:clamp(1.15rem,1.4vw,1.3rem);color:var(--ink)}
+.small,.meta{font-size:1rem}
+.meta{margin-bottom:.6rem;font-weight:600;color:var(--lime-d)}
+.label{font-weight:700;font-size:1rem;color:var(--lime-d);max-width:none}
+:focus-visible{outline:3px solid var(--lime-d);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:var(--ink);padding:.6rem 1rem;border-radius:8px;z-index:300}
+.skip:focus{top:1rem}
+.ripple{display:none}
+
+/* Knappar och länkar */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;border-radius:.6rem;border:2px solid var(--yellow);background:var(--yellow);color:#000;font:600 1.0625rem/1 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s var(--ease), color .25s, border-color .25s, transform .2s var(--ease)}
+.btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn--line{background:transparent;border-color:var(--green);color:var(--green)}
+.btn--line:hover{background:var(--green);color:#fff}
+.btn--dark{background:var(--green);border-color:var(--green);color:#fff}
+.btn--dark:hover{background:#fff;border-color:#fff;color:#000}
+.btn--small{min-height:2.75rem;padding:0 1.2rem;font-size:1rem}
+.btn--full{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.link{font-weight:600;color:var(--ink);text-underline-offset:.25em;text-decoration-thickness:2px;text-decoration-color:var(--lime)}
+.link:hover{text-decoration-color:var(--lime-d)}
+.checks{display:grid;gap:.6rem}
+.checks li{position:relative;padding-left:1.9rem;color:var(--ink)}
+.checks li::before{content:"";position:absolute;left:0;top:.2em;width:1.25rem;height:1.25rem;background:var(--lime-d);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+
+/* Logga */
+.logo{display:block;overflow:visible}
+.logo .ring,.logo .spin,.logo .pupil{transform-box:view-box;transform-origin:500px 500px}
+.logo .lime{fill:var(--logo)}
+.logo .dot{fill:var(--ink)}
+.logo .glint{fill:#fff}
+.logo--nav{width:2.4rem;height:2.4rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1.2rem;letter-spacing:-.03em}
+
+/* Överrad och meny */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:0 var(--pad);background:var(--tint);color:var(--ink);font-size:.95rem}
+.topbar nav{display:flex;gap:clamp(.9rem,2vw,1.8rem)}
+.topbar a{text-decoration:none;font-weight:600;opacity:.82;padding:.6rem 0;transition:opacity .2s}
+.topbar a:hover{opacity:1}
+.topbar-tel{color:var(--lime-d)}
+.nav{position:sticky;top:.5rem;z-index:50;display:flex;align-items:center;gap:clamp(1rem,2vw,2rem);margin:.7rem clamp(.5rem,1.4vw,1.2rem) -5.6rem;padding:.7rem .8rem .7rem 1.2rem;border-radius:.9rem;background:#fff;border:1px solid var(--line)}
+.nav .brand{margin-right:auto}
+.nav-links{display:flex;gap:clamp(.9rem,1.6vw,1.7rem)}
+.nav-links a{text-decoration:none;font-weight:600;font-size:1rem;padding:.5rem 0;border-bottom:2px solid transparent;transition:border-color .25s var(--ease), color .25s}
+.nav-links a:hover{border-color:var(--lime)}
+.nav-links a.is-here{color:var(--lime-d);border-color:var(--lime-d)}
+.menu-btn{display:none;align-items:center;min-height:2.75rem;padding:0 1.1rem;border-radius:.6rem;border:2px solid var(--ink);background:none;color:var(--ink);font:600 1rem/1 var(--font);cursor:pointer}
+@media (max-width:1180px){
+  .menu-btn{display:inline-flex}
+  .nav{flex-wrap:wrap;gap:.6rem}
+  .nav-links{order:5;flex-basis:100%;flex-direction:column;gap:0;display:none;padding:.4rem 0 .2rem}
+  .nav-links.is-open{display:flex}
+  .nav-links a{padding:.9rem .2rem;border-bottom:0;border-top:1px solid var(--line);font-size:1.15rem}
+}
+@media (max-width:760px){.nav-cta{display:none}.topbar nav a:nth-child(3){display:none}}
+
+/* Sidan */
+main{background:#fff;overflow:clip}
+
+/* Öppning: rubrik och bild */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center;padding:clamp(8rem,12vw,10.5rem) var(--pad) clamp(3.5rem,7vw,6rem);background:var(--tint)}
+.hero-text{display:grid;gap:1.4rem;justify-items:start}
+.hero-text p:not(.label){font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--ink);max-width:46ch}
+.hero-bild{border-radius:var(--r);overflow:hidden}
+.hero-bild img{width:100%;aspect-ratio:5/4;object-fit:cover;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,1%)}}
+.hero--sub h1{font-size:clamp(2.2rem,4.2vw,3.8rem)}
+.hero--sub .hero-bild img{aspect-ratio:16/10}
+.hero--sub{padding-bottom:clamp(3rem,6vw,5rem)}
+
+/* Avsnitt */
+.sec{padding:var(--sec) var(--pad)}
+.sec-head{display:grid;gap:1rem;justify-items:center;text-align:center;margin-bottom:clamp(2.2rem,4.5vw,3.6rem)}
+.sec-note{max-width:none;text-align:center;margin-top:2rem}
+
+/* Block i färg */
+.block{margin:0 clamp(.5rem,1.4vw,1.2rem);padding:clamp(3rem,6.5vw,5.5rem) clamp(1.2rem,4vw,4rem);border-radius:var(--r)}
+.block--green{background:var(--lime);display:grid;gap:clamp(2rem,4vw,3.2rem);justify-items:center;text-align:center;margin-top:clamp(.5rem,1.4vw,1.2rem)}
+.block--tint{background:var(--tint)}
+.steg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);width:100%;max-width:70rem}
+.steg li{display:grid;gap:.9rem;justify-items:center}
+.steg p{color:var(--ink);max-width:30ch}
+.steg-nr{display:grid;place-items:center;width:4rem;height:4rem;border-radius:1rem;background:#fff;font-weight:700;font-size:1.7rem;color:var(--ink)}
+
+/* Bild och text sida vid sida */
+.rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center;padding:var(--sec) var(--pad)}
+.rad + .rad{padding-top:0}
+.rad--in{padding:0}
+.rad-bild{border-radius:var(--r);overflow:hidden}
+.rad-bild img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.rad-text{display:grid;gap:1.4rem;justify-items:start}
+.rad-text p + p{margin-top:0}
+.rad--flip .rad-bild{order:2}
+
+/* Tjänstekort */
+.paket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.paket-kort{position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.5rem,2.4vw,2.2rem);border-radius:var(--r);border:1px solid var(--line);background:#fff;transition:transform .4s var(--ease), border-color .3s}
+.paket-kort:hover{transform:translateY(-6px);border-color:var(--lime-d)}
+.paket-kort--hi{background:var(--tint);border-color:transparent}
+.paket-tid{position:absolute;right:0;top:0;padding:.9rem 1.1rem;border-radius:0 var(--r) 0 1rem;background:var(--lime-d);color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.paket-kort--hi .paket-tid{background:var(--yellow);color:#000}
+.paket-tag{font-size:.95rem;font-weight:600;color:var(--lime-d)}
+.paket-kort h3{font-size:clamp(1.8rem,2.5vw,2.4rem);margin-top:-.4rem}
+.paket-sub{font-weight:600;color:var(--ink)}
+.paket-kort p + p{margin-top:0}
+.paket-kort .checks{margin:.4rem 0 1rem}
+.paket-kort .btn{margin-top:auto}
+
+/* Bildkort */
+.bildkort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.bildkort a{position:relative;display:flex;align-items:flex-end;aspect-ratio:1;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:var(--lime-d)}
+.bildkort img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.bildkort a:hover img{transform:scale(1.07)}
+.bildkort a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,20,20,0) 35%, rgba(20,20,20,.72) 100%)}
+.bildkort span{position:relative;z-index:2;display:grid;gap:.4rem;padding:1.6rem;text-align:center;width:100%}
+.bildkort strong{font-weight:700;font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.03em;line-height:1.1}
+
+/* Prova på */
+.facts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.facts div{border-top:2px solid rgba(22,38,28,.16);padding-top:.7rem}
+.facts dt{font-size:.95rem;color:var(--ink-2)}
+.facts dd{font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-top:.15rem}
+.usp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem 1.5rem;margin-top:clamp(2.5rem,5vw,4rem);padding:1.3rem 1.6rem;border-radius:.9rem;background:#fff}
+.usp li{position:relative;padding-left:1.9rem;font-weight:600}
+.usp li::before{content:"";position:absolute;left:0;top:.15em;width:1.3rem;height:1.3rem;background:var(--lime-d);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+
+/* Citat och röster */
+.citat{text-align:center}
+.citat p,.roster-stage p{max-width:22ch;margin-inline:auto;font-weight:700;font-size:clamp(1.9rem,3.6vw,3.3rem);letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
+.citat footer,.roster-stage footer{margin-top:1.6rem;color:var(--ink-2)}
+.roster{text-align:center}
+.roster-stage{display:grid}
+.roster-stage p{font-size:clamp(1.5rem,2.6vw,2.4rem);max-width:28ch}
+.roster-stage blockquote{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s var(--ease), transform .6s var(--ease), visibility 0s .6s}
+.roster-stage blockquote.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
+.roster-nav{display:flex;justify-content:center;gap:.2rem;margin-top:2rem}
+.roster-nav button{width:2.75rem;height:2.75rem;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.roster-nav button::before{content:"";width:.75rem;height:.75rem;border-radius:50%;background:var(--lime-d);opacity:.22;transition:opacity .3s, transform .3s var(--ease)}
+.roster-nav button[aria-current="true"]::before{opacity:1;transform:scale(1.3)}
+
+/* Tjänstesidan */
+.tj-head{display:flex;justify-content:center;margin-bottom:clamp(2rem,4vw,3rem)}
+.seg{display:inline-flex;padding:.3rem;border-radius:.8rem;background:var(--tint)}
+.seg button{min-height:2.9rem;padding:0 1.5rem;border:0;border-radius:.55rem;background:none;color:var(--ink);font:600 1.0625rem/1 var(--font);cursor:pointer;transition:background .25s var(--ease), color .25s}
+.seg button[aria-selected="true"]{background:var(--lime-d);color:#fff}
+.tj-panel{animation:panel .5s var(--ease)}
+@keyframes panel{from{opacity:0;transform:translateY(12px)}}
+.tj-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center;margin-bottom:clamp(2rem,4vw,3rem)}
+.tj-intro img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.tj-intro p{font-size:clamp(1.3rem,1.9vw,1.8rem);font-weight:700;line-height:1.2;letter-spacing:-.03em;max-width:24ch;color:var(--ink)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.2rem}
+.rows li{display:flex;flex-direction:column;gap:1.2rem;padding:clamp(1.5rem,2.4vw,2.2rem);border-radius:var(--r);border:1px solid var(--line);transition:transform .4s var(--ease), border-color .3s}
+.rows li:hover{transform:translateY(-6px);border-color:var(--lime-d)}
+.rows h3{font-size:clamp(1.7rem,2.3vw,2.2rem)}
+.rows dl{margin-top:auto}
+.rows dl div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--ink-2)}
+.rows dd{font-weight:700;text-align:right}
+.tj-note{margin:1.6rem auto 0;text-align:center;max-width:none}
+
+/* Manifest */
+.manifest-list{counter-reset:m;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.manifest-list li{counter-increment:m;padding:clamp(1.4rem,2.2vw,2rem);border-radius:var(--r);background:var(--tint);font-weight:700;font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.2;letter-spacing:-.02em}
+.manifest-list li::before{content:counter(m);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--lime-d);color:#fff;font-size:1.05rem;margin-bottom:1.2rem}
+
+/* Utbildning */
+.utb-head > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.utb-head > div p{margin:0}
+.utb-facts{margin:clamp(2.5rem,5vw,4rem) 0 1.2rem;padding:clamp(1.5rem,3vw,2.6rem);border-radius:var(--r);background:var(--lime)}
+.utb-facts p{max-width:none;color:var(--ink);font-size:clamp(1.25rem,2vw,1.9rem);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.utb-facts strong{font-weight:700}
+.delar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.delar li{padding:clamp(1.5rem,2.4vw,2.2rem);border-radius:var(--r);border:1px solid var(--line)}
+.delar h3{margin-bottom:.9rem;font-size:clamp(1.6rem,2.2vw,2.1rem)}
+.mini{display:none}
+.utb-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(3.5rem,7vw,6rem)}
+.utb-cols h3{margin-bottom:1.2rem}
+.ticks{display:grid;gap:.8rem}
+.ticks li{position:relative;padding-left:1.9rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.2em;width:1.25rem;height:1.25rem;background:var(--lime-d);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+.utb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2rem;margin-top:clamp(3rem,6vw,5rem)}
+
+/* Aktuellt */
+.akt{background:var(--tint);margin:0 clamp(.5rem,1.4vw,1.2rem) clamp(.5rem,1.4vw,1.2rem);border-radius:var(--r)}
+.akt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.akt-item{display:grid;gap:1.4rem;align-content:start;padding:clamp(1.5rem,2.4vw,2.2rem);border-radius:var(--r);background:#fff}
+.akt-item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:.8rem}
+.akt-item h3{margin-bottom:.9rem}
+.akt-item .link{display:inline-block;margin-top:1.1rem}
+.dates{margin:1.3rem 0}
+.dates li{display:flex;align-items:baseline;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line);font-weight:700;font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:-.03em;line-height:1}
+.dates li span{font-weight:400;font-size:1rem;letter-spacing:0;color:var(--ink-2)}
+.dates li span:first-child{width:5.2rem}
+.dates li span:last-child{margin-left:auto}
+
+/* Forskning och frågor */
+.forsk-head{margin-bottom:clamp(2rem,4vw,3rem)}
+.forsk-head p{font-size:clamp(1.15rem,1.4vw,1.3rem);color:var(--ink);max-width:46ch}
+.acc{display:grid;gap:.7rem;max-width:60rem;margin-inline:auto}
+.forsk-head{max-width:60rem;margin-inline:auto}
+.acc details{border-radius:1rem;border:1px solid var(--line);padding:0 clamp(1.2rem,2.2vw,1.9rem);transition:border-color .3s, background .3s}
+.acc details[open]{background:var(--tint);border-color:transparent}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.35rem 0;cursor:pointer;font-weight:700;font-size:clamp(1.25rem,1.7vw,1.55rem);letter-spacing:-.025em;line-height:1.15}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.6rem;background:var(--lime-d);color:#fff;font-weight:600;font-size:1.4rem;line-height:1;transition:transform .35s var(--ease)}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc-body{padding:0 0 1.8rem;max-width:62ch}
+.acc-body p{color:var(--ink)}
+.src{margin-top:1.2rem;display:grid;gap:.45rem}
+.src a{text-underline-offset:.2em;text-decoration-color:var(--lime-d)}
+
+/* Om oss */
+.om-head > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.om-head > div p{margin:0}
+.folk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:clamp(3rem,6vw,5rem)}
+.folk li{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;padding-bottom:1.6rem}
+.folk img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.folk h3,.folk p{padding:0 clamp(1.2rem,2vw,1.7rem)}
+.folk h3{margin:1.4rem 0 .7rem}
+
+/* Kontakt */
+.kontakt{padding:var(--sec) var(--pad)}
+.kontakt-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start}
+.kontakt-list li{display:grid;grid-template-columns:7rem 1fr;padding:1rem 0;border-top:1px solid var(--line);font-weight:700}
+.kontakt-list li:last-child{border-bottom:1px solid var(--line)}
+.kontakt-list span{font-weight:400;color:var(--ink-2)}
+.kontakt-list a{text-decoration-color:var(--lime-d);text-underline-offset:.2em}
+.form{display:grid;gap:1.3rem;padding:clamp(1.5rem,3vw,2.6rem);border-radius:var(--r);background:var(--tint)}
+.form label{display:grid;gap:.45rem;font-size:1rem;font-weight:600}
+.form input,.form select,.form textarea{width:100%;min-height:3.25rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;color:var(--ink);font:400 1.0625rem/1.4 var(--font)}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--lime-d);outline:2px solid var(--lime);outline-offset:1px}
+.form textarea{resize:vertical}
+.form .btn{justify-self:start}
+
+/* Sidfot */
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:2.5rem var(--gap);padding:clamp(3rem,6vw,5rem) var(--pad) 2rem;background:var(--tint);color:var(--ink)}
+.foot .brand{margin-bottom:1.2rem}
+.foot p{max-width:30ch}
+.foot-brand a:not(.brand){color:var(--ink);text-underline-offset:.2em;text-decoration-color:var(--lime-d)}
+.foot nav{display:grid;gap:.7rem;align-content:start}
+.foot h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.5rem}
+.foot nav a{text-decoration:none;color:var(--ink-2)}
+.foot nav a:hover{color:var(--lime-d)}
+.foot-small{grid-column:1/-1;max-width:none;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.95rem}
+
+/* Inträde */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.js .rv.is-in{opacity:1;transform:none}
+.js .steg li:nth-child(2),.js .paket li:nth-child(2),.js .bildkort li:nth-child(2){transition-delay:.1s}
+.js .steg li:nth-child(3),.js .paket li:nth-child(3),.js .bildkort li:nth-child(3){transition-delay:.2s}
+
+@media (max-width:1080px){
+  .paket,.manifest-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .usp{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-brand{grid-column:1/-1}
+  .om-head > div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero,.rad,.steg,.paket,.bildkort,.manifest-list,.tj-intro,.utb-head > div,.om-head > div,.utb-cols,.akt-grid,.kontakt-in,.delar,.folk{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:7.5rem}
+  .hero-bild{order:-1}
+  .hero-bild img{aspect-ratio:4/3}
+  .rad--flip .rad-bild{order:0}
+  .actions{width:100%}
+  .actions .btn{flex:1 1 100%}
+  .bildkort a{aspect-ratio:4/3}
+  .seg{width:100%}
+  .seg button{flex:1;padding:0 .6rem;font-size:1rem}
+  .foot{grid-template-columns:1fr 1fr}
+  .kontakt-list li{grid-template-columns:5.5rem 1fr}
+  .dates li span:first-child{width:4.6rem}
+  .form .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-bild img,.tj-panel{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+
+/* Startsidans öppning: bild över hela ytan, texten på ett vitt kort */
+.hero--full{position:relative;display:block;padding:0;height:calc(100svh - 2.75rem);min-height:38rem;background:var(--tint)}
+.hero--full .hero-bild{position:absolute;inset:0;border-radius:0}
+.hero--full .hero-bild img{height:100%;aspect-ratio:auto;object-position:50% 40%}
+.hero--full .hero-text{position:absolute;left:var(--pad);bottom:clamp(1.4rem,4vw,3.5rem);width:min(40rem, calc(100% - 2 * var(--pad)));padding:clamp(1.6rem,3vw,2.8rem);border-radius:var(--r);background:#fff}
+.hero--full h1{font-size:clamp(2.3rem,4.2vw,3.9rem)}
+.js .hero--full .hero-text{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) .15s, transform .9s var(--ease) .15s}
+.js .hero--full.is-in .hero-text{opacity:1;transform:none}
+@media (max-width:760px){
+  .hero--full{height:auto;min-height:0;padding:0 0 1.5rem;background:#fff}
+  .hero--full .hero-bild{position:relative;inset:auto;height:62svh;min-height:24rem}
+  .hero--full .hero-text{position:relative;left:auto;bottom:auto;width:auto;margin:-4.5rem .8rem 0;border:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.js .hero--full .hero-text{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.hero--full{display:flex;flex-direction:column}.hero--full .hero-bild{order:-1}}
+.hero--full .hero-text{z-index:2}
+
+/* ═════ Finputs: tonade ytor, små bilder där upplösningen är låg, levande meny och logga ═════ */
+
+/* Sidhuvud på undersidor: färgton ur en målning i stället för stor bild */
+.pagehead{position:relative;padding:clamp(9.5rem,14vw,12.5rem) var(--pad) clamp(3rem,6vw,5rem);text-align:center;overflow:clip;background:var(--tint)}
+.pagehead-bg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(46px) saturate(1.25);opacity:.5;animation:wash 22s ease-in-out infinite alternate}
+.pagehead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.55) 55%, #fff 100%)}
+@keyframes wash{from{transform:scale(1) translate(0,0)}to{transform:scale(1.15) translate(3%,-2%)}}
+.pagehead-in{position:relative;z-index:2;display:grid;gap:1.2rem;justify-items:center}
+.pagehead h1{max-width:16ch}
+.pagehead-lead{font-size:clamp(1.1rem,1.4vw,1.3rem);color:var(--ink);max-width:36ch}
+
+/* Tonade bakgrunder */
+.om{background:linear-gradient(180deg, #fff 0%, var(--tint) 100%)}
+.roster{background:linear-gradient(180deg, var(--tint) 0%, #fff 100%)}
+.citat{background:radial-gradient(ellipse 60% 70% at 50% 50%, var(--tint), #fff 75%)}
+.paket-kort--hi{background:linear-gradient(180deg, var(--tint), #fff 85%);border-color:var(--line)}
+.manifest-list li{background:linear-gradient(160deg, var(--tint), #fff 85%);border:1px solid var(--line)}
+
+/* Om oss: text först, små porträtt */
+.om-head > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem var(--gap);max-width:62rem;margin-inline:auto}
+.om-head .lead{grid-column:1/-1;font-size:clamp(1.3rem,2vw,1.8rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;max-width:34ch}
+.folk{gap:1.2rem;margin-top:clamp(3rem,6vw,5rem)}
+.folk li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem 1.2rem;align-items:center;padding:clamp(1.3rem,2vw,1.8rem);border-radius:var(--r);border:1px solid var(--line);background:#fff;overflow:visible;transition:transform .4s var(--ease), border-color .3s}
+.folk li:hover{transform:translateY(-5px);border-color:var(--lime-d)}
+.folk img{width:5.5rem;height:5.5rem;aspect-ratio:1;border-radius:1rem;object-fit:cover;object-position:50% 20%}
+.folk h3{margin:0;padding:0;font-size:1.35rem}
+.folk p{grid-column:1/-1;padding:0;font-size:1rem}
+
+/* Aktuellt: liten bild på tidningsuppslaget */
+.akt-item:not(.akt-item--zoom){grid-template-columns:8.5rem minmax(0,1fr);align-items:start;gap:1.4rem}
+.akt-item:not(.akt-item--zoom) img{aspect-ratio:3/4;border:1px solid var(--line)}
+
+/* Liten bild i bild-och-text-raden */
+.rad--small{grid-template-columns:auto minmax(0,1fr);justify-content:center;gap:clamp(1.5rem,4vw,3.5rem);margin:0 clamp(.5rem,1.4vw,1.2rem) var(--sec);padding:clamp(2rem,5vw,4rem);border-radius:var(--r);background:linear-gradient(120deg, var(--tint), #fff)}
+.rad--small .rad-bild{width:clamp(7rem,12vw,10rem);border-radius:1.2rem}
+.rad--small .rad-bild img{aspect-ratio:1;object-position:50% 20%}
+.rad--small .rad-text{max-width:40rem}
+
+/* Loggan snurrar: ringarna går åt olika håll och fortare när man pekar eller scrollar */
+.logo--nav .spin{animation:spin 16s linear infinite}
+.logo--nav .ring:nth-of-type(2) .spin{animation-duration:11s;animation-direction:reverse}
+.logo--nav .ring:nth-of-type(3) .spin{animation-duration:22s}
+.logo--nav{rotate:calc(var(--rot,0) * 1deg);transition:scale .5s var(--ease)}
+.brand:hover .logo--nav{scale:1.12}
+.brand:hover .logo--nav .spin{animation-duration:2.4s}
+.brand:hover .logo--nav .ring:nth-of-type(2) .spin{animation-duration:1.8s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand span{transition:letter-spacing .5s var(--ease)}
+.brand:hover span{letter-spacing:.01em}
+
+/* Menyn: en mjuk platta följer pekaren mellan sidorna */
+@media (min-width:1181px){
+  .nav-links{position:relative;gap:.1rem}
+  .nav-links a{position:relative;z-index:1;padding:.6rem .85rem;border-bottom:0;border-radius:.6rem}
+  .nav-links a.is-here{border:0}
+  .nav-pill{position:absolute;left:0;top:50%;height:2.5rem;margin-top:-1.25rem;border-radius:.6rem;background:var(--tint);opacity:0;pointer-events:none;transition:transform .45s var(--ease), width .45s var(--ease), opacity .3s}
+}
+@media (max-width:1180px){
+  .nav-pill{display:none}
+  .nav-links.is-open a{animation:menuin .5s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+}
+@keyframes menuin{from{opacity:0;transform:translateX(-14px)}}
+
+@media (max-width:760px){
+  .om-head > div{grid-template-columns:minmax(0,1fr)}
+  .rad--small{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .pagehead{padding-top:8.5rem}
+}
+@media (prefers-reduced-motion:reduce){.pagehead-bg,.logo--nav .spin,.nav-links.is-open a{animation:none}}
+
+/* Undersidornas öppning: samma helbild som startsidan, lite lägre */
+.hero--page{height:clamp(30rem,72svh,44rem);min-height:0}
+.hero--page .hero-text{width:min(34rem, calc(100% - 2 * var(--pad)))}
+.hero--page h1{font-size:clamp(2rem,3.4vw,3.1rem)}
+@media (max-width:760px){
+  .hero--page{height:auto}
+  .hero--page .hero-bild{height:46svh;min-height:19rem}
+}
+
+/* ═════ Egen färgsättning: vitt, svart och deras gula, med grönt bara som accent ═════ */
+:root{--tint:#FBF7E2}
+.btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.btn--line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:#fff}
+.nav-cta{background:var(--yellow);border-color:var(--yellow);color:#000}
+.nav-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.block--green{background:var(--yellow)}
+.btn--dark:hover{background:#fff;border-color:#fff;color:#000}
+.utb-facts{background:var(--yellow)}
+.paket-tid{background:var(--ink)}
+.paket-kort--hi .paket-tid{background:var(--yellow);color:#000}
+.paket-kort:hover,.rows li:hover,.folk li:hover{border-color:var(--ink)}
+.seg button[aria-selected="true"]{background:var(--ink)}
+.acc summary::after{background:var(--ink)}
+.manifest-list li::before{background:var(--ink)}
+.roster-nav button::before{background:var(--ink)}
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.topbar-tel{color:var(--ink)}
+.nav-pill{background:var(--yellow)}
+.nav-links a.is-here{color:var(--ink)}
+.bildkort a{background:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink);outline-color:var(--yellow)}
+.link{text-decoration-color:var(--yellow)}
+.link:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline-color:var(--ink)}
+
+/* Smörgult i stället för skarp gul */
+:root{--yellow:#F3E4A6; --tint:#FBF6E3}
+
+/* ═════ Öppningen: bilden löses upp i smörgult, texten står direkt på tonen ═════ */
+.hero--full{--b:243,228,166;overflow:clip;background:rgb(var(--b))}
+.hero--full .hero-bild{z-index:0}
+/* Toningen: ett mjukt sken nerifrån vänster som andas långsamt */
+.hero--full::before{content:"";position:absolute;z-index:1;left:-30%;bottom:-45%;width:120%;height:150%;pointer-events:none;background:radial-gradient(closest-side, rgba(var(--b),1) 0%, rgba(var(--b),.96) 38%, rgba(var(--b),.6) 62%, rgba(var(--b),0) 100%);animation:sken 11s ease-in-out infinite alternate;transform-origin:20% 80%}
+@keyframes sken{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(3%,-3%)}}
+/* Nederkanten går helt över i smörgult så att nästa del tar vid utan skarv, plus ett litet sken som följer pekaren */
+.hero--full::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.7) 12%, rgba(var(--b),0) 34%), radial-gradient(22rem circle at var(--mx,70%) var(--my,35%), rgba(var(--b),.5), rgba(var(--b),0) 70%)}
+.hero--full .hero-text{z-index:2;left:var(--pad);bottom:clamp(2.2rem,6vw,5rem);width:min(46rem, calc(100% - 2 * var(--pad)));padding:0;border:0;border-radius:0;background:none;gap:1.6rem}
+.hero--full h1{font-size:clamp(2.8rem,6vw,5.6rem);line-height:.98;letter-spacing:-.035em}
+.hero--full .hero-text p:not(.label){font-size:clamp(1.1rem,1.4vw,1.3rem);font-weight:500;max-width:40ch}
+.hero--full .label{color:var(--ink)}
+/* Orden i rubriken stiger fram ett i taget */
+.js .hero--full .hero-text{opacity:1;transform:none}
+.js .hero--full h1 .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);transition:opacity .9s var(--ease), transform .9s var(--ease);transition-delay:calc(var(--i) * 80ms + .15s)}
+.js .hero--full.is-in h1 .w{opacity:1;transform:none}
+.js .hero--full .hero-text > :not(h1){opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease) .75s, transform .9s var(--ease) .75s}
+.js .hero--full.is-in .hero-text > :not(h1){opacity:1;transform:none}
+.js .hero--full .hero-text > .label{transition-delay:0s}
+/* Startsidan: det smörgula blocket fortsätter direkt ur öppningen */
+.hero--full:not(.hero--page) + .block--green{margin:0;border-radius:0 0 var(--r) var(--r);padding-top:clamp(2rem,4vw,3.5rem)}
+.hero--page h1{font-size:clamp(2.4rem,4.6vw,4.2rem)}
+.hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 22%), radial-gradient(22rem circle at var(--mx,70%) var(--my,35%), rgba(var(--b),.5), rgba(var(--b),0) 70%)}
+@media (max-width:760px){
+  .hero--full{display:block;height:calc(100svh - 2.75rem);min-height:36rem;padding:0;background:rgb(var(--b))}
+  .hero--full .hero-bild{position:absolute;inset:0;height:auto;min-height:0}
+  .hero--full::before{left:-60%;bottom:-20%;width:220%;height:95%}
+  .hero--full .hero-text{position:absolute;left:var(--pad);right:var(--pad);bottom:1.6rem;width:auto;margin:0;border:0}
+  .hero--full h1{font-size:clamp(2.5rem,11.5vw,3.6rem)}
+  .hero--page{height:34rem;min-height:0}
+  .hero--page .hero-bild{height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero--full::before{animation:none}
+  .js .hero--full h1 .w,.js .hero--full .hero-text > :not(h1){opacity:1;transform:none;transition:none}
+}
+.hero--full::before{left:-28%;bottom:-50%;width:88%;height:140%;background:radial-gradient(closest-side, rgba(var(--b),1) 0%, rgba(var(--b),.95) 42%, rgba(var(--b),.5) 68%, rgba(var(--b),0) 100%)}
+.hero--full::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.6) 9%, rgba(var(--b),0) 24%), radial-gradient(18rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.34), rgba(var(--b),0) 70%)}
+.hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 20%), radial-gradient(18rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.34), rgba(var(--b),0) 70%)}
+@media (max-width:760px){
+  .hero--full::before{left:-70%;bottom:-18%;width:240%;height:82%}
+}
+
+/* Öppningen, andra varvet: händerna syns, vit text direkt på bilden, smörgult bara i nederkanten */
+.hero--full::before{left:0;bottom:0;width:100%;height:100%;animation:none;transform:none;background:linear-gradient(90deg, rgba(22,36,24,.5) 0%, rgba(22,36,24,.26) 36%, rgba(22,36,24,0) 60%)}
+.hero--full::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.75) 7%, rgba(var(--b),0) 22%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+.hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(255,255,255,.75) 7%, rgba(255,255,255,0) 22%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+.hero--full .hero-text{top:50%;bottom:auto;translate:0 -42%;color:#fff}
+.hero--full h1,.hero--full .hero-text p:not(.label),.hero--full .label{color:#fff}
+.hero--full h1 em{color:var(--yellow)}
+.hero--full .btn{background:var(--yellow);border-color:var(--yellow);color:#000}
+.hero--full .btn:hover{background:#fff;border-color:#fff;color:#000}
+.hero--full .btn--line{background:transparent;border-color:#fff;color:#fff}
+.hero--full .btn--line:hover{background:#fff;color:#000}
+@media (max-width:760px){
+  .hero--full::before{left:0;bottom:0;width:100%;height:100%;background:linear-gradient(0deg, rgba(22,36,24,.6) 8%, rgba(22,36,24,.34) 46%, rgba(22,36,24,0) 72%)}
+  .hero--full::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.6) 4%, rgba(var(--b),0) 11%)}
+  .hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(255,255,255,.6) 4%, rgba(255,255,255,0) 11%)}
+  .hero--full .hero-text{top:auto;bottom:4.2rem;translate:none}
+}
+
+/* Mer smörgul toning nerifrån i öppningen */
+.hero--full::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.86) 12%, rgba(var(--b),.5) 26%, rgba(var(--b),.18) 38%, rgba(var(--b),0) 48%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+.hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(var(--b),.7) 14%, rgba(var(--b),.36) 28%, rgba(var(--b),0) 46%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+.hero--full .hero-text{translate:0 -56%}
+@media (max-width:760px){
+  .hero--full::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.8) 7%, rgba(var(--b),.35) 15%, rgba(var(--b),0) 24%)}
+  .hero--page::after{background:linear-gradient(0deg, #fff 0%, rgba(var(--b),.6) 8%, rgba(var(--b),0) 22%)}
+  .hero--full .hero-text{translate:none;bottom:6.2rem}
+}
+
+/* ═════ Tydliga avsnitt: ljusa fält i vitt, grönt och gult, och en markering mellan vita avsnitt ═════ */
+:root{--green-l:#EEF5E6}
+.paket-sec{background:var(--green-l)}
+.paket-kort{background:#fff}
+.flersatt{background:var(--tint)}
+.block--tint{background:var(--green-l);margin-top:var(--sec)}
+.akt{background:var(--green-l)}
+.manifest{background:var(--green-l)}
+.manifest-list li{background:#fff}
+.rad{position:relative}
+.rad + .rad{padding-top:var(--sec)}
+.rad + .rad::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:1px;background:var(--line)}
+.rad + .rad::after{content:"";position:absolute;left:50%;top:-.4rem;width:.8rem;height:.8rem;margin-left:-.4rem;border-radius:50%;background:var(--lime);outline:.5rem solid #fff}
+.sec-head h2::after{content:"";display:block;width:3rem;height:4px;border-radius:2px;margin:1.2rem auto 0;background:var(--lime)}
+.flersatt .sec-head h2::after,.citat + .rad--small{background-color:var(--yellow)}
+.rad--small{background:linear-gradient(120deg, var(--tint), #fff)}
+
+/* Herotexten längre ner; knapparna i svart och vitt så de syns mot den gula toningen */
+@media (min-width:761px){
+  .hero--full:not(.hero--page) .hero-text{top:auto;bottom:clamp(3.5rem,11svh,7rem);translate:none}
+  .hero--page .hero-text{translate:0 -44%}
+}
+.hero--full .hero-text p:not(.label){text-shadow:0 1px 20px rgba(22,36,24,.5)}
+.hero--full .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.hero--full .btn:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.hero--full .btn--line{background:#fff;border-color:#fff;color:#000}
+.hero--full .btn--line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Mycket mindre text i öppningen */
+.hero--full h1{font-size:clamp(2rem,3.3vw,3.1rem);line-height:1.04;letter-spacing:-.025em}
+.hero--page h1{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+.hero--full .hero-text{width:min(32rem, calc(100% - 2 * var(--pad)));gap:1.1rem}
+.hero--full .hero-text p:not(.label){font-size:1.0625rem;font-weight:500;max-width:38ch}
+.hero--full .btn{min-height:2.9rem;padding:0 1.3rem;font-size:1rem}
+@media (max-width:760px){
+  .hero--full h1{font-size:clamp(1.9rem,8.4vw,2.5rem)}
+}
+
+/* Knapparna: deras gröna i stället för svart */
+:root{--btn:#468747; --btn-h:#356B37}
+.btn,.hero--full .btn,.btn--dark{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn:hover,.hero--full .btn:hover,.btn--dark:hover{background:var(--btn-h);border-color:var(--btn-h);color:#fff}
+.btn--line{background:transparent;border-color:var(--btn);color:var(--btn)}
+.btn--line:hover{background:var(--btn);border-color:var(--btn);color:#fff}
+.hero--full .btn--line{background:#fff;border-color:#fff;color:var(--btn-h)}
+.hero--full .btn--line:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.nav-cta{background:var(--yellow);border-color:var(--yellow);color:#000}
+.nav-cta:hover{background:var(--btn);border-color:var(--btn);color:#fff}
+.seg button[aria-selected="true"]{background:var(--btn)}
+.menu-btn{border-color:var(--btn);color:var(--btn)}
+
+/* Rubriker i Quicksand, samma typsnitt som i deras logotyp, satt tätt */
+:root{--head:"Quicksand", "Raleway", system-ui, sans-serif}
+h1,h2,h3,.brand,.acc summary,.citat p,.roster-stage p,.bildkort strong,.dates li,.paket-tid,.steg-nr,.tj-intro p,.utb-facts p,.om-head .lead,.manifest-list li{font-family:var(--head);letter-spacing:-.045em}
+h1,h2,h3,.brand{font-weight:700}
+.hero--full h1{letter-spacing:-.045em}
+.dates li span{font-family:var(--font);letter-spacing:0}
+
+/* ═════ Menyn: tre svävande rundade delar i frostat vitt ═════ */
+.nav{position:fixed;inset:.9rem 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0;padding:0 var(--pad);background:none;border:0;border-radius:0;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav .brand,.nav-links{height:3.4rem;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);transition:background .35s var(--ease), height .35s var(--ease)}
+.nav.is-scrolled .brand,.nav.is-scrolled .nav-links{background:rgba(255,255,255,.93);border-color:var(--line)}
+.nav .brand{margin:0;padding:0 1.2rem 0 .45rem;gap:.55rem;font-size:1.15rem}
+.nav .logo--nav{width:2.5rem;height:2.5rem}
+.nav-links{position:absolute;left:50%;translate:-50% 0;display:flex;align-items:center;gap:0;padding:0 .4rem}
+.nav-links a{position:relative;z-index:1;padding:.6rem 1rem;border:0;border-radius:999px;font-weight:600;font-size:.98rem;color:var(--ink);transition:color .25s}
+.nav-links a:hover{border:0}
+.nav-links a.is-here{border:0;color:var(--ink)}
+.nav-pill{height:2.6rem;margin-top:-1.3rem;border-radius:999px;background:var(--yellow)}
+.nav-cta{height:3.4rem;min-height:0;padding:0 1.5rem;border-radius:999px;background:var(--btn);border-color:var(--btn);color:#fff}
+.nav-cta:hover{background:var(--btn-h);border-color:var(--btn-h);color:#fff}
+.menu-btn{height:3.4rem;min-height:0;padding:0 1.4rem;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);font-weight:600}
+.nav.menu-open .menu-btn{background:var(--yellow);border-color:var(--yellow)}
+.hero--full{height:100svh}
+.hero--page{height:clamp(30rem,72svh,44rem)}
+@media (max-width:1180px){
+  .nav{flex-wrap:nowrap}
+  .nav-cta{margin-left:auto}
+  .nav-links{position:absolute;left:var(--pad);right:var(--pad);top:calc(100% + .5rem);translate:none;height:auto;flex-direction:column;align-items:stretch;padding:.6rem;border-radius:1.6rem;background:rgba(255,255,255,.95);display:none;order:0;flex-basis:auto}
+  .nav-links.is-open{display:flex}
+  .nav-links a{padding:.95rem 1rem;border:0;border-radius:1rem;font-family:var(--head);font-weight:700;font-size:1.35rem;letter-spacing:-.04em}
+  .nav-links a + a{border-top:1px solid var(--line);border-radius:0}
+  .nav-links a.is-here{color:var(--btn)}
+}
+@media (max-width:760px){
+  .nav{inset:.6rem 0 auto 0}
+  .hero--full{height:100svh}
+  .hero--page{height:34rem}
+}
+.nav-links a,.nav .brand{white-space:nowrap}
+
+/* Logga i menyn: vit text direkt på bilden, ingen ram. Blir mörk när man scrollat förbi öppningsbilden */
+.nav .brand,.nav.is-scrolled .brand{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-left:0;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.28)}
+.nav.is-past-hero .brand{color:var(--ink);text-shadow:none}
+.nav .brand span{transition:color .35s var(--ease), letter-spacing .5s var(--ease)}
+
+/* Så går ett pass till: siffrorna studsar fram en i taget, en ring andas ut, en streckad linje binder ihop stegen, sen andas rutorna lugnt */
+.steg li{position:relative}
+.steg-nr{position:relative;color:#468747;box-shadow:0 10px 24px -14px rgba(70,135,71,.55)}
+.steg-nr::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #468747;opacity:0;pointer-events:none}
+.js .steg .steg-nr{opacity:0;scale:.35;rotate:-18deg;transition:opacity .5s var(--ease), scale .9s cubic-bezier(.34,1.7,.5,1), rotate .9s cubic-bezier(.34,1.7,.5,1)}
+.js .steg li.is-in .steg-nr{opacity:1;scale:1;rotate:0deg;animation:steg-andas 5.5s ease-in-out infinite}
+.js .steg li.is-in .steg-nr::after{animation:steg-ring 1.4s var(--ease) forwards}
+.js .steg li:nth-child(1) .steg-nr,.js .steg li:nth-child(1) .steg-nr::after{transition-delay:.15s;animation-delay:.35s}
+.js .steg li:nth-child(2) .steg-nr,.js .steg li:nth-child(2) .steg-nr::after{transition-delay:.45s;animation-delay:.65s}
+.js .steg li:nth-child(3) .steg-nr,.js .steg li:nth-child(3) .steg-nr::after{transition-delay:.75s;animation-delay:.95s}
+.js .steg li.is-in:nth-child(2) .steg-nr{animation-delay:1.8s}
+.js .steg li.is-in:nth-child(3) .steg-nr{animation-delay:3.6s}
+@keyframes steg-ring{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.7}}
+@keyframes steg-andas{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.js .steg li.is-in:hover .steg-nr{scale:1.08;rotate:-6deg;transition-delay:0s;transition-duration:.5s}
+/* streckad linje mellan rutorna, bara när stegen står i rad */
+@media (min-width:761px){
+  .steg li + li::before{content:"";position:absolute;top:2rem;right:calc(50% + 2.8rem);width:calc(100% + var(--gap) - 5.6rem);height:2px;background:repeating-linear-gradient(90deg,#468747 0 8px,transparent 8px 16px);opacity:.55;transform-origin:left center;transform:scaleX(0)}
+  .js .steg li + li.is-in::before{transform:scaleX(1);transition:transform 1s var(--ease)}
+  .js .steg li:nth-child(2).is-in::before{transition-delay:.3s}
+  .js .steg li:nth-child(3).is-in::before{transition-delay:.6s}
+  .no-js .steg li + li::before,html:not(.js) .steg li + li::before{transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .steg .steg-nr{opacity:1;scale:1;rotate:0deg;transition:none;animation:none}
+  .js .steg li .steg-nr::after{animation:none}
+  .steg li + li::before{transform:scaleX(1)!important;transition:none!important}
+}
+
+/* Varför Presence by Art: punkterna glider in en i taget, bocken studsar fram och en smörgul prick andas bakom den */
+.js .checks--rorelse.rv{opacity:1;transform:none}
+.checks--rorelse li{isolation:isolate}
+.checks--rorelse li::after{content:"";position:absolute;left:-.35rem;top:calc(.2em - .35rem);width:1.95rem;height:1.95rem;border-radius:50%;background:#F3E4A6;z-index:-1}
+.js .checks--rorelse li{opacity:0;translate:-18px 0;transition:opacity 1.1s var(--ease), translate 1.1s var(--ease)}
+.js .checks--rorelse li::before{scale:0;rotate:-45deg;transition:scale 1.1s cubic-bezier(.34,1.7,.5,1), rotate 1.1s cubic-bezier(.34,1.7,.5,1)}
+.js .checks--rorelse li::after{scale:0;transition:scale 1.3s cubic-bezier(.34,1.5,.5,1)}
+.js .checks--rorelse.is-in li{opacity:1;translate:0 0}
+.js .checks--rorelse.is-in li::before{scale:1;rotate:0deg}
+.js .checks--rorelse.is-in li::after{scale:1;animation:check-andas 6s ease-in-out infinite}
+.js .checks--rorelse li:nth-child(1){transition-delay:.2s}
+.js .checks--rorelse li:nth-child(1)::before{transition-delay:.6s}
+.js .checks--rorelse li:nth-child(1)::after{transition-delay:.5s;animation-delay:1.8s}
+.js .checks--rorelse li:nth-child(2){transition-delay:.6s}
+.js .checks--rorelse li:nth-child(2)::before{transition-delay:1s}
+.js .checks--rorelse li:nth-child(2)::after{transition-delay:.9s;animation-delay:3.2s}
+.js .checks--rorelse li:nth-child(3){transition-delay:1s}
+.js .checks--rorelse li:nth-child(3)::before{transition-delay:1.4s}
+.js .checks--rorelse li:nth-child(3)::after{transition-delay:1.3s;animation-delay:4.6s}
+@keyframes check-andas{0%,100%{scale:1}50%{scale:1.18}}
+
+/* Så går ett pass till: lugnare tempo */
+.js .steg .steg-nr{transition:opacity 1s var(--ease), scale 1.7s cubic-bezier(.34,1.45,.5,1), rotate 1.7s cubic-bezier(.34,1.45,.5,1)}
+.js .steg li.is-in .steg-nr{animation-duration:9s}
+.js .steg li.is-in .steg-nr::after{animation-duration:2.6s}
+.js .steg li:nth-child(1) .steg-nr,.js .steg li:nth-child(1) .steg-nr::after{transition-delay:.3s;animation-delay:.7s}
+.js .steg li:nth-child(2) .steg-nr,.js .steg li:nth-child(2) .steg-nr::after{transition-delay:1s;animation-delay:1.4s}
+.js .steg li:nth-child(3) .steg-nr,.js .steg li:nth-child(3) .steg-nr::after{transition-delay:1.7s;animation-delay:2.1s}
+.js .steg li.is-in:nth-child(1) .steg-nr{animation-delay:2.5s}
+.js .steg li.is-in:nth-child(2) .steg-nr{animation-delay:5.5s}
+.js .steg li.is-in:nth-child(3) .steg-nr{animation-delay:8.5s}
+.js .steg li.is-in:hover .steg-nr{transition-duration:.8s;transition-delay:0s}
+@media (min-width:761px){
+  .js .steg li + li.is-in::before{transition-duration:1.8s}
+  .js .steg li:nth-child(2).is-in::before{transition-delay:.6s}
+  .js .steg li:nth-child(3).is-in::before{transition-delay:1.3s}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .checks--rorelse li,.js .checks--rorelse li::before,.js .checks--rorelse li::after{opacity:1;translate:0 0;scale:1;rotate:0deg;transition:none;animation:none}
+  .js .steg .steg-nr{transition:none;animation:none}
+  .js .steg li .steg-nr::after{animation:none}
+}
+
+/* Startsidan: Vi som ligger bakom, tre små porträtt */
+.bakom{align-items:center}
+.bakom-folk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.4rem);list-style:none;margin:0;padding:0}
+.bakom-folk li{display:grid;gap:.25rem;justify-items:center;text-align:center}
+.bakom-folk img{width:100%;max-width:11rem;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:1.2rem;margin-bottom:.6rem;box-shadow:0 14px 30px -20px rgba(34,34,34,.5)}
+.bakom-folk li:nth-child(2) img{background:#F3E4A6}
+.bakom-folk strong{font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:1.1rem;color:var(--ink)}
+.bakom-folk span{font-size:.9rem;color:var(--ink);opacity:.75}
+.js .bakom-folk li:nth-child(2){transition-delay:.2s}
+.js .bakom-folk li:nth-child(3){transition-delay:.4s}
+@media (max-width:760px){.bakom-folk{gap:.7rem}.bakom-folk strong{font-size:.95rem}.bakom-folk span{font-size:.8rem}}
+
+/* Vi som ligger bakom: runda porträtt med yrkena snurrande runt */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bakom-folk{gap:clamp(.6rem,1.6vw,1.2rem)}
+.bakom-cirkel{position:relative;width:100%;max-width:12rem;aspect-ratio:1;display:grid;place-items:center;margin-bottom:.4rem}
+.bakom-cirkel img,.bakom-folk .bakom-cirkel img{width:70%;max-width:none;height:auto;aspect-ratio:1;margin:0;border-radius:50%;object-fit:cover;object-position:center 25%;box-shadow:0 14px 30px -18px rgba(34,34,34,.55);transition:scale .8s var(--ease)}
+.bakom-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:bakom-snurr 40s linear infinite}
+.bakom-folk li:nth-child(2) .bakom-ring{animation-direction:reverse;animation-duration:46s}
+.bakom-folk li:nth-child(3) .bakom-ring{animation-duration:52s}
+.bakom-ring text{font-family:var(--head);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;fill:#468747}
+.bakom-folk li:hover .bakom-cirkel img{scale:1.05}
+.bakom-folk li:hover .bakom-ring{animation-duration:14s}
+@keyframes bakom-snurr{to{rotate:360deg}}
+@media (max-width:760px){
+  .bakom-folk{grid-template-columns:minmax(0,1fr);gap:1.4rem;justify-items:center}
+  .bakom-cirkel{max-width:13rem}
+  .bakom-folk strong{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.bakom-ring{animation:none}}
+.bakom{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.bakom-cirkel{max-width:14rem}
+.bakom-ring text{font-size:14px;letter-spacing:.08em}
+.bakom-cirkel img,.bakom-folk .bakom-cirkel img{width:68%}
+@media (max-width:760px){.bakom{grid-template-columns:minmax(0,1fr)}.bakom-cirkel{max-width:14rem}}
+/* Ringtexten: två ord, upprepade två gånger så att de står mitt emot varandra */
+.bakom-ring text{font-size:11.5px;letter-spacing:.14em;font-weight:600}
+.bakom-ring text{font-size:13px;letter-spacing:.16em}
+.bakom-ring circle{fill:#468747;opacity:.7}
+
+/* Vi som ligger bakom: bilderna i mitten, texten centrerad under. Namn och yrken runt ringen. */
+.bakom{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(1.5rem,3vw,2.5rem)}
+.bakom .rad-text{max-width:40rem;justify-items:center;align-items:center;display:grid}
+.bakom-folk{width:100%;max-width:52rem;justify-items:center;gap:clamp(1rem,3vw,2.5rem)}
+.bakom-cirkel{max-width:15rem;margin:0}
+.bakom-ring text{font-size:12px;letter-spacing:.14em}
+.bakom-ring .bakom-namn{font-weight:700;fill:#222;letter-spacing:.12em}
+.bakom-ring .bakom-prick{font-size:14px;letter-spacing:0}
+.bakom-ring circle{display:none}
+@media (max-width:760px){.bakom-folk{grid-template-columns:minmax(0,1fr)}.bakom-cirkel{max-width:15rem}}
+
+/* Vi som ligger bakom: texten närmare bilden, lugnare snurr, mer luft mellan porträtten på dator */
+.bakom-cirkel img,.bakom-folk .bakom-cirkel img{width:81%}
+.bakom-ring{animation-duration:80s}
+.bakom-folk li:nth-child(2) .bakom-ring{animation-duration:90s}
+.bakom-folk li:nth-child(3) .bakom-ring{animation-duration:100s}
+.bakom-folk li:hover .bakom-ring{animation-duration:45s}
+@media (min-width:761px){.bakom-folk{max-width:64rem;gap:clamp(2.5rem,6vw,5.5rem)}}
+@media (max-width:760px){.bakom-cirkel{max-width:13rem}}
+
+/* Ledarutbildningen lyft på startsidan: eget ljusgrönt fält med fakta */
+.utb-lyft{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--gap);align-items:center;margin:clamp(1rem,2vw,1.5rem) var(--pad);padding:clamp(2rem,5vw,4.5rem);border-radius:var(--r);background:#EEF5E6}
+.utb-lyft-text{display:grid;gap:1.1rem;justify-items:start}
+.utb-lyft h2 em{font-style:normal;color:#468747}
+.utb-lyft-text > p{max-width:52ch;color:var(--ink)}
+.utb-lyft-fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;list-style:none;margin:.4rem 0;padding:0;width:100%;max-width:36rem}
+.utb-lyft-fakta li{display:grid;gap:.1rem;padding:.9rem 1.1rem;border-radius:1rem;background:#fff}
+.utb-lyft-fakta strong{font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:1.1rem;color:#468747}
+.utb-lyft-fakta span{font-size:.92rem;color:var(--ink)}
+.js .utb-lyft-fakta li:nth-child(2){transition-delay:.12s}
+.js .utb-lyft-fakta li:nth-child(3){transition-delay:.24s}
+.js .utb-lyft-fakta li:nth-child(4){transition-delay:.36s}
+.utb-lyft .btn--line{border-color:#468747;color:#468747;background:transparent}
+.utb-lyft .btn--line:hover{background:#468747;color:#fff}
+.utb-lyft-info{font-size:.95rem}
+.utb-lyft-info a{color:#468747;font-weight:600;text-underline-offset:.2em}
+.utb-lyft-bild{margin:0}
+.utb-lyft-bild img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--r) * .8)}
+@media (max-width:760px){
+  .utb-lyft{grid-template-columns:minmax(0,1fr);margin-inline:.75rem;padding:1.6rem 1.25rem}
+  .utb-lyft-bild{order:-1}
+  .utb-lyft-bild img{aspect-ratio:4/3}
+  .utb-lyft-fakta li{padding:.75rem .85rem}
+  .utb-lyft-fakta strong{font-size:1rem}
+}
+
+/* Öppningen: liten vit länk till utbildningen */
+.hero-utb{margin-top:.2rem;font-size:.95rem}
+.hero-utb a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:.25em}
+.hero-utb a::after{content:" →"}
+.hero-utb a:hover{text-decoration-color:#fff}
+
+/* Sidfoten har nu fyra kolumner med länkar */
+.foot{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.foot{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+.hero-utb{margin:0 0 .3rem;font-size:.92rem;font-weight:600}
+.hero-utb a{display:inline-block;padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-decoration:none}
+.hero-utb a:hover{background:rgba(255,255,255,.3)}
+.hero-utb a{white-space:nowrap}
+.utb-lyft-fakta li{align-content:start}
+
+/* =========================================================
+   UNDERSIDOR – gemensam uppsnyggning
+   Centrerade ingresser, gröna detaljer i stället för svarta,
+   ljusa färgfält bakom grupper av rutor.
+   ========================================================= */
+
+/* Gröna detaljer i stället för svarta */
+.acc summary::after{background:#468747;border-radius:50%;width:2.1rem;height:2.1rem;font-size:1.3rem}
+.acc details{background:#fff;transition:border-color .3s, background .3s, box-shadow .3s}
+.acc details:hover{border-color:#468747}
+.acc details[open]{background:#EEF5E6;border-color:transparent}
+.paket-kort:hover,.rows li:hover,.folk li:hover{border-color:#468747}
+.manifest-list li::before{background:#468747;border-radius:50%}
+.manifest-list li:nth-child(odd){background:#EEF5E6;border-color:transparent}
+.manifest-list li:nth-child(even){background:#FBF6E3;border-color:transparent}
+
+/* Gemensam ingress: centrerad, lugn och lite större */
+.forsk-head,.utb-head,.om-head{max-width:46rem;margin-inline:auto;text-align:center}
+.forsk-head p,.utb-head .lead,.om-head .lead{font-family:var(--head);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.35;color:var(--ink);max-width:none;margin-inline:auto}
+.forsk-head::after,.utb-head::after,.om-head::after{content:"";display:block;width:3rem;height:4px;border-radius:2px;margin:1.6rem auto 0;background:var(--lime)}
+.utb-head > div,.om-head > div{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;max-width:none;justify-items:center}
+.utb-head > div p:not(.lead),.om-head > div p:not(.lead){max-width:40rem;color:var(--ink)}
+
+/* Om oss: runda porträtt, centrerade kort */
+.folk{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem)}
+.folk li{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:.7rem;padding:clamp(1.6rem,2.4vw,2.2rem);background:#FBF6E3;border-color:transparent}
+.folk li:nth-child(2){background:#EEF5E6}
+.folk img{width:8.5rem;height:8.5rem;border-radius:50%;border:5px solid #fff;box-shadow:0 14px 30px -18px rgba(34,34,34,.5)}
+.folk h3{font-size:1.4rem;margin-top:.3rem}
+.folk p{font-size:.98rem;color:var(--ink)}
+.folk li:hover{transform:translateY(-5px);border-color:transparent}
+
+/* Ledarutbildning */
+.utb-facts{text-align:center}
+.utb-facts p{margin-inline:auto}
+.delar{counter-reset:del;gap:clamp(1rem,2vw,1.4rem)}
+.delar li{counter-increment:del;background:#EEF5E6;border-color:transparent;display:grid;align-content:start;gap:.2rem}
+.delar li::before{content:counter(del);display:grid;place-items:center;width:3rem;height:3rem;border-radius:.9rem;background:#fff;color:#468747;font-family:var(--head);font-weight:700;font-size:1.4rem;margin-bottom:1rem;box-shadow:0 10px 24px -14px rgba(70,135,71,.55)}
+.delar h3{color:#468747}
+.delar p{color:var(--ink)}
+.utb-cols > div{padding:clamp(1.6rem,3vw,2.6rem);border-radius:var(--r);background:#FBF6E3}
+.utb-cols > div:last-child{background:#fff;border:1px solid var(--line)}
+.utb-cols h3{margin-bottom:1rem}
+.utb-actions{justify-content:center;text-align:center;display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+
+/* Tjänster: lugnare ingress bredvid bilden, mindre tomrum före Prova på */
+.tj-intro p{font-weight:600;font-size:clamp(1.2rem,1.7vw,1.55rem);line-height:1.3;max-width:28ch}
+.tj{padding-bottom:clamp(2rem,4vw,3rem)}
+
+/* Frågor: ruta för den som inte hittar svaret */
+.faq .acc{max-width:52rem;margin-inline:auto}
+.faq-mer{max-width:52rem;margin:clamp(2rem,4vw,3rem) auto 0;padding:clamp(1.8rem,4vw,2.8rem);border-radius:var(--r);background:#FBF6E3;display:grid;justify-items:center;text-align:center;gap:.8rem}
+.faq-mer h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.faq-mer .actions{justify-content:center;margin-top:.4rem}
+.faq-mer .btn--line{border-color:#468747;color:#468747;background:transparent}
+.faq-mer .btn--line:hover{background:#468747;color:#fff}
+
+/* Kontakt: person och kort text till vänster om formuläret */
+.kontakt-text{display:grid;gap:1rem;align-content:start}
+.kontakt-person{display:flex;align-items:center;gap:1rem;margin-bottom:.4rem}
+.kontakt-person img{width:4.6rem;height:4.6rem;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid #EEF5E6}
+.kontakt-person div{display:grid}
+.kontakt-person strong{font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:1.15rem}
+.kontakt-person span{font-size:.92rem;color:var(--ink);opacity:.75}
+.kontakt-text h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.kontakt-text > p{color:var(--ink);max-width:36ch;margin-bottom:.6rem}
+.form{background:#FBF6E3}
+
+@media (max-width:1000px){.folk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .delar,.utb-cols{grid-template-columns:minmax(0,1fr)}
+  .faq-mer .actions .btn{flex:1 1 100%}
+}
+.delar li::before{content:none}
+.utb-facts{margin-bottom:clamp(1rem,2vw,1.4rem)}
+.delar h3{font-size:clamp(1.5rem,2vw,1.9rem)}
+/* Tjänster: korten får ljusa färgfält som resten av sajten */
+.rows li{background:#FBF6E3;border-color:transparent}
+.rows li:nth-child(2){background:#EEF5E6}
+.rows li:hover{border-color:#468747}
+.rows dl div{border-color:rgba(34,34,34,.12)}
+@media (max-width:760px){.akt-item{grid-template-columns:minmax(0,1fr)!important}.akt-item img{width:100%;max-width:14rem;height:auto}}
+@media (max-width:760px){.usp{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:1.2rem 1.3rem}.usp li{overflow-wrap:anywhere}}
+
+/* Tätare rytm: mindre mellanrum mellan avsnitt, och luft mellan sista färgblocket och sidfoten */
+:root{--sec:clamp(2.75rem,5.5vw,4.75rem)}
+.rad + .rad{padding-top:0}
+.block{padding-block:clamp(2.5rem,5vw,4.25rem)}
+.block--tint{margin-top:clamp(1rem,3vw,2.5rem)}
+.sec-head{margin-bottom:clamp(1.6rem,3.2vw,2.6rem)}
+main > :last-child{margin-bottom:clamp(.75rem,1.6vw,1.4rem)}
+main > .sec:last-child,main > .rad:last-child,main > .kontakt:last-child{margin-bottom:0}
+.faq-mer{margin-top:clamp(1.5rem,3vw,2.2rem)}
+.utb-cols{margin-top:clamp(2rem,4vw,3rem)}
+.folk{margin-top:clamp(2rem,4vw,3rem)}
+.utb-actions{margin-top:clamp(2rem,4vw,3rem)}
+.block + .manifest,.block + .sec{margin-top:clamp(.75rem,1.6vw,1.4rem)}
+.utb-lyft{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.paket-tid{background:#468747;color:#fff}
+.paket-kort--hi .paket-tid{background:#F3E4A6;color:#222}
+
+/* Öppningen: rund snurrande knapp till ledarutbildningen */
+.hero-badge{position:absolute;z-index:3;right:clamp(1.5rem,6vw,6rem);bottom:clamp(5rem,16vh,10rem);width:clamp(7.5rem,11vw,9.5rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(243,228,166,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(34,34,34,.55);text-decoration:none;transition:scale .5s var(--ease), background .4s}
+.hero-badge-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:bakom-snurr 18s linear infinite}
+.hero-badge-ring text{font-family:var(--head);font-weight:700;font-size:12px;text-transform:uppercase;fill:#468747}
+.hero-badge-pil{display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#468747;color:#fff;font-size:1.5rem;font-weight:700;transition:rotate .5s var(--ease)}
+.hero-badge:hover{scale:1.06;background:#F3E4A6}
+.hero-badge:hover .hero-badge-pil{rotate:-45deg}
+.hero-badge:hover .hero-badge-ring{animation-duration:7s}
+@media (max-width:760px){
+  .hero-badge{top:5.2rem;bottom:auto;right:1rem;width:6.4rem}
+  .hero-badge-ring text{font-size:12.5px}
+  .hero-badge-pil{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){.hero-badge-ring{animation:none}}
+.hero-badge{background:rgba(255,255,255,.9);bottom:clamp(8rem,24vh,14rem)}
+.hero-badge:hover{background:#fff}
+.hero-badge-ring text{font-size:13.5px}
+@media (max-width:760px){.hero-badge{bottom:auto}.hero-badge-ring text{font-size:14px}}
+/* Runda knappen: högre upp och närmare mitten, två ord mitt emot varandra */
+.hero-badge{right:clamp(3rem,17vw,17rem);bottom:clamp(13rem,38vh,21rem)}
+.hero-badge-ring text{font-size:13px;letter-spacing:.14em}
+.hero-badge-ring .hero-badge-prick{font-size:16px;letter-spacing:0}
+@media (max-width:760px){.hero-badge{right:1.2rem;top:6rem;bottom:auto}.hero-badge-ring text{font-size:14px;letter-spacing:.1em}}
+.hero-badge-ring circle{fill:#468747}
+
+/* Luft mellan sista färgfältet och sidfoten även när det är ett avsnitt med färg (Om oss, Ledarutbildning) */
+main > .akt:last-child{margin-bottom:clamp(.75rem,1.6vw,1.4rem)}
+
+/* Undersidornas sidhuvud som startsidan: bilden täcker hela skärmen, texten nere till vänster, samma smörgula toning nerifrån som avslutas med rundade hörn */
+.hero--page{height:100svh;border-radius:0 0 var(--r) var(--r)}
+.hero--page::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.86) 12%, rgba(var(--b),.5) 26%, rgba(var(--b),.18) 38%, rgba(var(--b),0) 48%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+.hero--page .hero-text{top:auto;bottom:clamp(3.5rem,11svh,7rem);translate:none}
+@media (max-width:760px){
+  .hero--page{height:100svh}
+  .hero--page::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.8) 7%, rgba(var(--b),.35) 15%, rgba(var(--b),0) 24%)}
+  .hero--page .hero-text{bottom:6.2rem}
+}
+/* Undersidornas sidhuvud lägre, så att nästa avsnitt syns under */
+.hero--page{height:clamp(24rem,60svh,34rem)}
+.hero--page .hero-text{bottom:clamp(2.2rem,6svh,3.5rem)}
+@media (max-width:760px){
+  .hero--page{height:min(70svh,32rem)}
+  .hero--page .hero-text{bottom:2.6rem}
+}
+/* Undersidornas sidhuvud: toningen når längre upp, mot mitten av bilden, och inga rundade hörn nertill */
+.hero--page{border-radius:0}
+.hero--page::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.9) 14%, rgba(var(--b),.68) 30%, rgba(var(--b),.42) 46%, rgba(var(--b),.18) 60%, rgba(var(--b),0) 72%), radial-gradient(20rem circle at var(--mx,-50%) var(--my,-50%), rgba(var(--b),.3), rgba(var(--b),0) 70%)}
+@media (max-width:760px){
+  .hero--page::after{background:linear-gradient(0deg, rgba(var(--b),1) 0%, rgba(var(--b),.85) 12%, rgba(var(--b),.55) 28%, rgba(var(--b),.25) 44%, rgba(var(--b),0) 60%)}
+}
+
+/* Runda knappen i öppningen: nere till höger, i linje med texten och knapparna nere till vänster, och bort från händerna */
+.hero-badge{right:var(--pad);left:auto;top:auto;bottom:clamp(3.5rem,11svh,7rem);width:clamp(7.5rem,10vw,9rem)}
+
+/* Rullistan i formuläret: egen pil, centrerad i höjd med luft runt om */
+.form select,.kontakt select,select{appearance:none;-webkit-appearance:none;padding-right:3.2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23468747' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.1rem center;background-size:1.1rem;cursor:pointer}
+@media (max-width:760px){.hero-badge{top:5.4rem;bottom:auto;right:1.1rem;width:6.4rem}}
+
+/* Mobil: bara ikonen i loggan, utan text */
+@media (max-width:760px){.nav .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nav .brand{gap:0}}
+/* Video i sidhuvudet täcker ytan precis som bilden */
+.hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* Runda knappen: lite högre upp och närmare mitten (dator) */
+@media (min-width:761px){.hero-badge{right:clamp(3rem,9vw,9rem);bottom:clamp(9rem,27svh,15rem)}}
+/* Runda knappen: intill lillfingret på högra handen (dator) */
+@media (min-width:761px){.hero-badge{right:21vw;bottom:47svh}}
+
+/* Varför Presence by Art: ingen smörgul ring bakom de gröna bockarna */
+.checks--rorelse li::after{content:none;display:none}
+
+/* Ledarknappen i öppningen: en målad färgklick som sakta skiftar form, penseldrag under ordet och små färgstänk */
+.hero-klick{width:auto;aspect-ratio:auto;display:flex;align-items:center;gap:.9rem;padding:1.15rem 1.25rem 1.15rem 1.7rem;background:rgba(243,228,166,.96);border-radius:62% 38% 55% 45% / 48% 60% 40% 52%;rotate:-5deg;box-shadow:0 20px 40px -22px rgba(34,34,34,.55);animation:klick-form 10s ease-in-out infinite;transition:scale .5s var(--ease), rotate .5s var(--ease)}
+.hero-klick:hover{background:#F3E4A6;scale:1.05;rotate:0deg}
+@keyframes klick-form{0%,100%{border-radius:62% 38% 55% 45% / 48% 60% 40% 52%}33%{border-radius:45% 55% 42% 58% / 58% 42% 58% 42%}66%{border-radius:55% 45% 62% 38% / 42% 56% 44% 58%}}
+.klick-text{display:grid;gap:.15rem;line-height:1}
+.klick-text small{font-family:var(--body,Raleway),sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#468747}
+.klick-text strong{font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:1.55rem;color:#222;white-space:nowrap}
+.klick-ord{position:relative;display:inline-block}
+.klick-ord svg{position:absolute;left:-4%;bottom:-.32em;width:108%;height:.5em;overflow:visible}
+.klick-ord path{fill:none;stroke:#8BC34A;stroke-width:5;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;animation:klick-drag 1.4s .9s var(--ease) forwards}
+@keyframes klick-drag{to{stroke-dashoffset:0}}
+.klick-pil{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:#468747;color:#fff;font-weight:700;font-size:1.2rem;transition:translate .4s var(--ease)}
+.hero-klick:hover .klick-pil{translate:4px 0}
+.klick-prick{position:absolute;border-radius:50%;pointer-events:none;animation:klick-stank 6s ease-in-out infinite}
+.klick-prick--1{width:.85rem;height:.85rem;background:#8BC34A;top:-.55rem;left:1.2rem}
+.klick-prick--2{width:.45rem;height:.45rem;background:#468747;top:-1.1rem;left:2.6rem;animation-delay:1.2s}
+.klick-prick--3{width:.6rem;height:.6rem;background:#F3E4A6;bottom:-.7rem;right:1.6rem;box-shadow:0 0 0 2px rgba(255,255,255,.7);animation-delay:2.4s}
+@keyframes klick-stank{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media (min-width:761px){.hero-klick{right:17vw;bottom:44svh}}
+@media (max-width:760px){
+  .hero-klick{width:auto;top:5.6rem;right:1rem;gap:.6rem;padding:.75rem .85rem .75rem 1.1rem}
+  .klick-text small{font-size:.56rem}
+  .klick-text strong{font-size:1.15rem}
+  .klick-pil{width:1.9rem;height:1.9rem;font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.hero-klick,.klick-prick{animation:none}.klick-ord path{animation:none;stroke-dashoffset:0}}
+/* Färgklicken: rund målad fläck (två lager som sakta vrider sig åt olika håll), texten staplad i mitten */
+.hero-klick{display:grid;place-items:center;width:clamp(9.5rem,13vw,11.5rem);aspect-ratio:1;padding:0;background:none;border-radius:0;box-shadow:none;animation:none;rotate:-6deg;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-klick:hover{background:none;scale:1.06;rotate:0deg}
+.klick-fack{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 22px rgba(34,34,34,.28))}
+.klick-fack path{transform-origin:100px 100px;transform-box:view-box}
+.klick-fack-bak{fill:#8BC34A;opacity:.85;transform:translate(6px,5px);animation:klick-vrid 26s linear infinite reverse}
+.klick-fack-fram{fill:#F3E4A6;animation:klick-vrid 34s linear infinite}
+@keyframes klick-vrid{to{rotate:360deg}}
+.klick-text{position:relative;justify-items:center;text-align:center;gap:.3rem}
+.klick-text small{font-size:.6rem}
+.klick-text strong{font-size:1.5rem}
+.klick-pil{width:2.2rem;height:2.2rem;font-size:1.05rem;margin-top:.35rem}
+.klick-prick--1{top:4%;left:12%}
+.klick-prick--2{top:-2%;left:24%}
+.klick-prick--3{bottom:6%;right:8%;width:.7rem;height:.7rem;background:#468747;box-shadow:none}
+@media (min-width:761px){.hero-klick{right:20vw;bottom:44svh}}
+@media (max-width:760px){
+  .hero-klick{width:7.4rem;padding:0;top:5.4rem;right:1rem}
+  .klick-text{gap:.2rem}
+  .klick-text small{font-size:.5rem}
+  .klick-text strong{font-size:1.1rem}
+  .klick-pil{width:1.7rem;height:1.7rem;font-size:.9rem;margin-top:.2rem}
+}
+@media (prefers-reduced-motion:reduce){.klick-fack path{animation:none}}
+
+/* Ledarutbildningen i öppningen: frostat kort nere till höger, samma stil som menyn, i linje med texten */
+.hero-kort{position:absolute;z-index:3;right:var(--pad);bottom:clamp(3.5rem,11svh,7rem);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;width:min(21rem,calc(100% - 2*var(--pad)));padding:.55rem .65rem .55rem .55rem;border-radius:1.4rem;background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 44px -26px rgba(34,34,34,.5);text-decoration:none;color:#222;transition:background .4s var(--ease), translate .5s var(--ease)}
+.hero-kort-bild{display:block;width:4.2rem;aspect-ratio:1;border-radius:1rem;overflow:hidden}
+.hero-kort-bild img{width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease)}
+.hero-kort-text{display:grid;gap:.25rem;line-height:1.15}
+.hero-kort-text small{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#468747}
+.hero-kort-text strong{font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:1.08rem}
+.hero-kort-pil{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#468747;color:#fff;font-weight:700;transition:translate .4s var(--ease)}
+.hero-kort:hover{background:rgba(255,255,255,.8);translate:0 -3px}
+.hero-kort:hover .hero-kort-bild img{scale:1.1}
+.hero-kort:hover .hero-kort-pil{translate:3px 0}
+.js .hero-kort{opacity:0;translate:0 14px;animation:hero-kort-in 1s 1.1s var(--ease) forwards}
+@keyframes hero-kort-in{to{opacity:1;translate:0 0}}
+@media (max-width:760px){
+  .hero-kort{top:5.2rem;bottom:auto;right:1rem;width:auto;max-width:15rem;gap:.6rem;padding:.4rem .45rem .4rem .4rem;border-radius:1.1rem}
+  .hero-kort-bild{width:2.7rem;border-radius:.75rem}
+  .hero-kort-text small{font-size:.54rem}
+  .hero-kort-text strong{font-size:.86rem}
+  .hero-kort-pil{width:1.9rem;height:1.9rem;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.js .hero-kort{opacity:1;translate:none;animation:none}}
+
+/* Din stund, din tid: bilden som bakgrund över hela blocket, vit text nere till vänster */
+.rad--cover{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;min-height:clamp(26rem,70svh,38rem);margin:clamp(.75rem,1.6vw,1.4rem) clamp(.5rem,1.4vw,1.2rem);padding:clamp(2rem,5vw,4.5rem) clamp(1.4rem,5vw,4.5rem);border-radius:var(--r);overflow:hidden;isolation:isolate}
+.rad--cover::before,.rad--cover::after{display:none}
+.rad--cover .rad-bild{position:absolute;inset:0;z-index:-2;border-radius:0;order:0}
+.js .rad--cover .rad-bild.rv{opacity:1;transform:none}
+.rad--cover .rad-bild img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 45%;scale:1.06;transition:scale 2.4s var(--ease)}
+.rad--cover .rad-bild.is-in img{scale:1}
+.rad--cover::after{content:"";display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg, rgba(20,30,15,.62) 0%, rgba(20,30,15,.32) 38%, rgba(20,30,15,0) 68%);width:auto;height:auto;margin:0;outline:0;border-radius:0;top:0;left:0}
+.rad--cover .rad-text{max-width:34rem;color:#fff}
+.rad--cover .rad-text h2,.rad--cover .rad-text p{color:#fff}
+.rad--cover .rad-text p{font-size:1.08rem;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+.rad--cover .btn{background:#fff;border-color:#fff;color:#468747}
+.rad--cover .btn:hover{background:#F3E4A6;border-color:#F3E4A6;color:#222}
+@media (max-width:760px){
+  .rad--cover{min-height:min(78svh,34rem);padding:1.6rem 1.3rem}
+  .rad--cover::after{background:linear-gradient(0deg, rgba(20,30,15,.7) 0%, rgba(20,30,15,.35) 45%, rgba(20,30,15,0) 75%)}
+}
+
+/* Din stund, din tid: lätt vit slöja över hela bilden, mörkare bara precis bakom texten så den vita texten syns */
+.rad--cover::after{background:linear-gradient(20deg, rgba(20,30,15,.5) 0%, rgba(20,30,15,.22) 34%, rgba(20,30,15,0) 60%), rgba(255,255,255,.32)}
+@media (max-width:760px){.rad--cover::after{background:linear-gradient(0deg, rgba(20,30,15,.58) 0%, rgba(20,30,15,.25) 42%, rgba(20,30,15,0) 70%), rgba(255,255,255,.32)}}
+
+/* Ledarutbildningen i öppningen: tre av deltagarnas målningar som en solfjäder som sticker upp ur det frostade kortet */
+.hero-kort--fan{grid-template-columns:5.6rem minmax(0,1fr) auto;width:min(24rem,calc(100% - 2*var(--pad)));padding:.85rem .8rem .85rem 1rem;overflow:visible}
+.hero-fan{position:relative;align-self:stretch;min-height:3.6rem}
+.hero-fan img{position:absolute;left:50%;bottom:-.2rem;width:3.3rem;height:4.3rem;margin-left:-1.65rem;object-fit:cover;border-radius:.65rem;border:3px solid #fff;box-shadow:0 10px 22px -10px rgba(34,34,34,.55);transform-origin:50% 120%;transition:rotate .7s cubic-bezier(.34,1.5,.5,1), translate .7s cubic-bezier(.34,1.5,.5,1)}
+.hero-fan img:nth-child(1){rotate:-16deg;translate:-.9rem 0}
+.hero-fan img:nth-child(2){rotate:0deg;translate:0 -.35rem;animation:fan-gung 6s ease-in-out infinite}
+.hero-fan img:nth-child(3){rotate:16deg;translate:.9rem 0}
+@keyframes fan-gung{0%,100%{translate:0 -.35rem}50%{translate:0 -.75rem}}
+.hero-kort--fan:hover .hero-fan img:nth-child(1){rotate:-26deg;translate:-1.5rem -.2rem}
+.hero-kort--fan:hover .hero-fan img:nth-child(2){translate:0 -1rem;animation:none}
+.hero-kort--fan:hover .hero-fan img:nth-child(3){rotate:26deg;translate:1.5rem -.2rem}
+.hero-kort--fan .hero-kort-text em{font-style:normal;font-size:.78rem;color:#555;margin-top:.1rem}
+.js .hero-kort--fan .hero-fan img{opacity:0;rotate:0deg;translate:0 1rem}
+.js .hero-kort--fan.hero-kort .hero-fan img{animation:fan-in .9s cubic-bezier(.34,1.5,.5,1) forwards}
+.js .hero-kort--fan .hero-fan img:nth-child(1){animation-delay:1.6s;--r:-16deg;--x:-.9rem;--y:0}
+.js .hero-kort--fan .hero-fan img:nth-child(2){animation:fan-in .9s 1.75s cubic-bezier(.34,1.5,.5,1) forwards, fan-gung 6s 3s ease-in-out infinite;--r:0deg;--x:0;--y:-.35rem}
+.js .hero-kort--fan .hero-fan img:nth-child(3){animation-delay:1.9s;--r:16deg;--x:.9rem;--y:0}
+@keyframes fan-in{to{opacity:1;rotate:var(--r);translate:var(--x) var(--y)}}
+@media (max-width:760px){
+  .hero-kort--fan{grid-template-columns:3.6rem minmax(0,1fr) auto;max-width:16rem;padding:.55rem .5rem .55rem .6rem}
+  .hero-fan img{width:2.2rem;height:2.9rem;margin-left:-1.1rem;border-width:2px;border-radius:.5rem}
+  .js .hero-kort--fan .hero-fan img:nth-child(1){--x:-.6rem}
+  .js .hero-kort--fan .hero-fan img:nth-child(3){--x:.6rem}
+  .hero-kort--fan .hero-kort-text em{display:none}
+}
+@media (prefers-reduced-motion:reduce){.js .hero-kort--fan .hero-fan img{animation:none;opacity:1}}
+/* rättning: intoningen rör bara synlighet och storlek, så att solfjädern kan vecklas ut vid hovring */
+.hero-fan img:nth-child(2),.js .hero-kort--fan .hero-fan img:nth-child(2),.hero-kort--fan:hover .hero-fan img:nth-child(2){animation:none}
+.js .hero-kort--fan .hero-fan img{opacity:0;scale:.5}
+.js .hero-kort--fan .hero-fan img:nth-child(1){rotate:-16deg;translate:-.9rem 0;animation:fan-in2 .9s 1.6s cubic-bezier(.34,1.5,.5,1) forwards}
+.js .hero-kort--fan .hero-fan img:nth-child(2){rotate:0deg;translate:0 -.35rem;animation:fan-in2 .9s 1.75s cubic-bezier(.34,1.5,.5,1) forwards}
+.js .hero-kort--fan .hero-fan img:nth-child(3){rotate:16deg;translate:.9rem 0;animation:fan-in2 .9s 1.9s cubic-bezier(.34,1.5,.5,1) forwards}
+@keyframes fan-in2{to{opacity:1;scale:1}}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(1){rotate:-26deg;translate:-1.5rem -.2rem}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(2){translate:0 -1rem;animation:fan-in2 .01s forwards}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(3){rotate:26deg;translate:1.5rem -.2rem}
+@media (max-width:760px){.js .hero-kort--fan .hero-fan img:nth-child(1){translate:-.6rem 0}.js .hero-kort--fan .hero-fan img:nth-child(3){translate:.6rem 0}}
+@media (prefers-reduced-motion:reduce){.js .hero-kort--fan .hero-fan img{animation:none!important;opacity:1;scale:1}}
+/* solfjädern: målningarna sticker upp ovanför kortets kant och vecklas ut lagom mycket */
+.hero-kort--fan{grid-template-columns:6.4rem minmax(0,1fr) auto;width:min(25rem,calc(100% - 2*var(--pad)));padding:.9rem .85rem .9rem 1rem}
+.hero-fan img{top:-2.1rem;bottom:auto;width:3.7rem;height:4.8rem;margin-left:-1.85rem;transform-origin:50% 110%}
+.js .hero-kort--fan .hero-fan img:nth-child(1){rotate:-14deg;translate:-1.1rem .3rem}
+.js .hero-kort--fan .hero-fan img:nth-child(2){translate:0 0}
+.js .hero-kort--fan .hero-fan img:nth-child(3){rotate:14deg;translate:1.1rem .3rem}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(1){rotate:-22deg;translate:-1.45rem .1rem}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(2){translate:0 -.6rem}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(3){rotate:22deg;translate:1.45rem .1rem}
+@media (max-width:760px){
+  .hero-kort--fan{grid-template-columns:4.2rem minmax(0,1fr) auto;max-width:16.5rem;padding:.6rem .5rem .6rem .6rem}
+  .hero-fan img{top:-1.3rem;width:2.4rem;height:3.1rem;margin-left:-1.2rem}
+  .js .hero-kort--fan .hero-fan img:nth-child(1){translate:-.7rem .2rem}
+  .js .hero-kort--fan .hero-fan img:nth-child(3){translate:.7rem .2rem}
+}
+.js .hero-kort--fan:hover .hero-fan img:nth-child(3){rotate:20deg;translate:1.05rem .1rem}
+
+/* Startsidan: Vi som ligger bakom som en smal rad – små överlappande porträtt, en mening och länk */
+.omkort{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(1.2rem,3vw,2.5rem);margin:var(--sec) clamp(.5rem,1.4vw,1.2rem) clamp(.75rem,1.6vw,1.4rem);padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,4vw,3.5rem);border-radius:var(--r);background:#EEF5E6}
+.omkort-folk{display:flex;list-style:none;margin:0;padding:0}
+.omkort-folk li + li{margin-left:-1rem}
+.omkort-folk img{display:block;width:clamp(3.6rem,5vw,4.6rem);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 25%;border:3px solid #EEF5E6;background:#F3E4A6;transition:translate .5s var(--ease)}
+.omkort:hover .omkort-folk li:nth-child(1) img{translate:-.3rem 0}
+.omkort:hover .omkort-folk li:nth-child(3) img{translate:.3rem 0}
+.omkort-text{display:grid;gap:.35rem}
+.omkort-text h2{font-size:clamp(1.3rem,2vw,1.7rem);margin:0}
+.omkort-text p{margin:0;max-width:52ch;color:var(--ink)}
+.omkort .btn--line{border-color:#468747;color:#468747;background:transparent;white-space:nowrap}
+.omkort .btn--line:hover{background:#468747;color:#fff}
+@media (max-width:760px){
+  .omkort{grid-template-columns:minmax(0,1fr);justify-items:start;gap:1rem;padding:1.5rem 1.3rem}
+}
+
+/* Mindre luft mellan citatet och raden om oss */
+.citat:has(+ .omkort){padding-bottom:clamp(1rem,2vw,1.6rem)}
+.citat + .omkort{margin-top:clamp(.5rem,1vw,.9rem)}
+
+/* ===== Samma luft överallt =====
+   Mellan två färgfält: --mellan. Avsnitt utan färgfält (text direkt på vitt) får --luft ovanför och under,
+   så att texten står lika långt från fältet ovanför som från fältet under. Öppningen går rakt över i nästa avsnitt. */
+:root{--mellan:clamp(.75rem,1.6vw,1.4rem);--luft:clamp(1.4rem,2.8vw,2.2rem)}
+main > *{margin-top:0!important;margin-bottom:0!important}
+main > * + *{margin-top:var(--mellan)!important}
+main > .hero + *{margin-top:0!important}
+main > :last-child{margin-bottom:var(--mellan)!important}
+main > .rad:not(.rad--cover):not(.rad--small),main > .citat{padding-top:var(--luft);padding-bottom:var(--luft)}
+/* citatet: lika mycket luft över och under */
+main > .citat{padding-top:var(--luft)!important;padding-bottom:var(--luft)!important}
+/* undersidor: textavsnitt direkt efter öppningen och före ett färgfält får samma luft som på startsidan */
+main > .hero + :is(.rad,.tj,.utb,.forsk,.faq,.kontakt){padding-top:calc(var(--mellan) + var(--luft))!important}
+main > :is(.tj,.utb,.forsk,.faq,.kontakt){padding-bottom:var(--luft)!important}
+main > :is(.tj,.utb,.forsk,.faq,.kontakt) > :first-child{margin-top:0!important;padding-top:0!important}
+main > :is(.tj,.utb,.forsk,.faq,.kontakt) > :last-child{margin-bottom:0!important}
+
+/* Sidfoten: vit toning över överkanten, så att den inte får en skarp kant */
+.foot{background:linear-gradient(180deg,#fff 0,#FBF6E3 clamp(3.5rem,7vw,6rem))}
+/* Frågor: den ljusa rutan sist i avsnittet står som ett färgfält, så bara --mellan ner till nästa fält */
+main > .faq:has(> .faq-mer:last-child){padding-bottom:0!important}
+/* Sidfoten: texten börjar lika långt från fältet ovanför som texten gör överallt annars */
+.foot{padding-top:var(--luft)}
+
+/* Sidfoten: tillbaka till hel färg utan toning */
+.foot{background:#FBF6E3;padding-top:clamp(3rem,6vw,5rem)}
+
+/* Så går ett pass till: stegen står exakt i linje – siffra, rubrik och text på samma höjd i alla tre,
+   siffrorna gungar inte längre i otakt, och lika mycket luft upptill som nertill i fältet */
+.steg li{align-content:start;grid-template-rows:auto auto 1fr;gap:.9rem}
+.steg h3{margin:0;line-height:1.2}
+.steg p{margin:0}
+.js .steg li.is-in .steg-nr,.js .steg li.is-in:nth-child(n) .steg-nr{animation:none!important;translate:none}
+#passet{padding-top:clamp(2.75rem,5vw,4rem);padding-bottom:clamp(2.75rem,5vw,4rem)}
+/* Stegen: lika mycket luft mellan siffra och rubrik som mellan rubrik och text */
+.steg li{gap:1.3rem}
+.steg h3{line-height:1.05}
+.steg h3{margin-top:.55rem}
+
+/* Lite större text på hela sajten: grundstorleken går från 16 till 17 px, allt som mäts i rem växer lika mycket */
+html{font-size:106.25%}
+
+/* Öppningen på startsidan: större rubrik och ingress nere till vänster */
+.home .hero--full h1{font-size:clamp(2.3rem,4.1vw,3.7rem);line-height:1.03}
+.home .hero--full .hero-text{width:min(38rem, calc(100% - 2 * var(--pad)));gap:1.2rem}
+.home .hero--full .hero-text p:not(.label){font-size:clamp(1.05rem,1.35vw,1.22rem);max-width:40ch}
+/* Ledarkortet: nere till höger på breda skärmar, i linje med texten.
+   På mellanstora skärmar, där den större texten tar mer plats, flyttar det upp till höger under menyn. */
+@media (min-width:761px) and (max-width:1199px){
+  .hero-kort{top:6.2rem;bottom:auto;right:var(--pad)}
+}
+@media (max-width:760px){
+  .home .hero--full h1{font-size:clamp(2.1rem,9.4vw,2.7rem)}
+}
+
+/* Bli ledare: bilden blir exakt lika hög som texten till vänster (rubrik ner till infoträff-raden) */
+@media (min-width:761px){
+  .utb-lyft{align-items:stretch}
+  .utb-lyft-bild{position:relative;align-self:stretch;min-height:18rem}
+  .utb-lyft-bild img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
+}
+
+/* ===== Ett enda avstånd mellan avsnitten =====
+   Samma luft överallt: från en bild eller text till nästa färgruta, och från en färgruta till nästa.
+   Avsnitt utan färgruta får ingen egen luft upptill eller nertill, så avståndet blir exakt detsamma. */
+:root{--mellan:clamp(1.75rem,3.6vw,3rem);--luft:0px}
+
+/* ===== Samma avstånd mellan avsnitten som rutorna har ut mot sidorna =====
+   Ett mått, --kant, används både som luft mellan avsnitten och som kant mellan rutorna och webbläsarens sidor. */
+:root{--kant:clamp(1rem,2.2vw,1.75rem);--mellan:var(--kant)}
+main > :is(.utb-lyft,.rad--cover,.block--tint,.omkort,.akt),.sub main > .block--green{margin-left:var(--kant)!important;margin-right:var(--kant)!important}
+.faq-mer{margin-top:var(--kant)}
+
+/* ===== Din stund, din tid (startsidan): smörgul ruta, text och tillfällen till vänster, bildkollage till höger ===== */
+main > .stund{margin-left:var(--kant)!important;margin-right:var(--kant)!important}
+.stund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(2.2rem,5vw,4.5rem) clamp(1.5rem,5vw,4.5rem);border-radius:var(--r);background:#F3E4A6;overflow:hidden}
+.stund-text{display:grid;gap:1.2rem;justify-items:start}
+.stund-text h2{margin:0}
+.stund-text p{margin:0;max-width:40ch}
+.stund-tillfallen{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.2rem 0 .4rem;padding:0}
+.stund-tillfallen li{padding:.45rem .95rem;border-radius:999px;background:rgba(255,255,255,.7);font-size:.9rem;font-weight:600;color:#468747}
+.stund-bilder{position:relative;aspect-ratio:5/4;min-height:16rem}
+.stund-bilder img{position:absolute;object-fit:cover;display:block}
+.stund-stor{top:0;right:0;width:82%;height:88%;border-radius:calc(var(--r) * 1.2);box-shadow:0 26px 50px -30px rgba(34,34,34,.55)}
+.stund-liten{left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;border:6px solid #F3E4A6;box-shadow:0 18px 36px -22px rgba(34,34,34,.55);object-position:50% 50%}
+/* rörelse: den lilla bilden glider in och svävar sakta, den stora zoomar ut lite */
+.js .stund-bilder.rv{opacity:1;transform:none}
+.js .stund-bilder .stund-stor{scale:1.04;transition:scale 2s var(--ease)}
+.js .stund-bilder .stund-liten{opacity:0;translate:-1.5rem 1.5rem;rotate:-6deg;transition:opacity 1s .3s var(--ease),translate 1.2s .3s var(--ease),rotate 1.2s .3s var(--ease)}
+.js .stund-bilder.is-in .stund-stor{scale:1}
+.js .stund-bilder.is-in .stund-liten{opacity:1;translate:0 0;rotate:-4deg;animation:stund-sväva 7s 1.6s ease-in-out infinite}
+@keyframes stund-sväva{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (max-width:760px){
+  .stund{grid-template-columns:minmax(0,1fr);gap:1.8rem;padding:1.8rem 1.3rem}
+  .stund-bilder{order:-1;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.js .stund-bilder .stund-liten{opacity:1;translate:none;animation:none;transition:none}.js .stund-bilder .stund-stor{scale:1;transition:none}}
+
+/* Undersidor: första texten efter öppningsbilden får mer luft mot bildens kant */
+main > .hero + :is(.rad,.tj,.utb,.forsk,.faq,.kontakt){padding-top:clamp(2.75rem,5.5vw,4.5rem)!important}
+
+/* Varför Presence by Art: bilden exakt lika stor som bilden i Bli ledare (samma kolumnbredd och samma form) */
+@media (min-width:761px){
+  .home main > .rad:not(.rad--cover){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gap);padding-left:calc(var(--kant) + clamp(2rem,5vw,4.5rem));padding-right:calc(var(--kant) + clamp(2rem,5vw,4.5rem))}
+  .home main > .rad:not(.rad--cover) .rad-bild img{aspect-ratio:463/527}
+}
+main > .hero + .om{padding-top:clamp(2.75rem,5.5vw,4.5rem)!important;margin-top:0!important}
+
+/* ===== Genomgång: samma luft överallt =====
+   --inne: luft inne i alla färgrutor och färgband, upptill och nertill.
+   --textluft: mellan två vita textavsnitt som följer direkt på varandra (samma som under öppningsbilden).
+   --kant: mellan avsnitt där minst ett är en färgruta, och rutornas kant mot sidorna. */
+:root{--inne:clamp(2rem,5vw,4rem);--textluft:clamp(2.75rem,5.5vw,4.5rem)}
+main > :is(.block,.utb-lyft,.stund,.paket-sec,.manifest,.akt){padding-top:var(--inne)!important;padding-bottom:var(--inne)!important}
+/* Om oss: vita avsnitt utan egen luft, så att avståndet blir detsamma som på övriga sidor */
+main > .om{padding-bottom:0!important}
+main > .roster{padding-bottom:0!important}
+main > .om + .roster{margin-top:0!important;padding-top:var(--textluft)!important}
+main > .hero + :is(.rad,.tj,.utb,.forsk,.faq,.kontakt,.om){padding-top:var(--textluft)!important}
+
+/* ===== Startsidan: alla stora bilder i samma format som i Bli ledare =====
+   Samma sidoluft i rutorna, samma kolumnfördelning (text 1,1 / bild 0,9) och samma form 463:527. */
+@media (min-width:761px){
+  .home main > :is(.utb-lyft,.stund,.block--tint){padding-left:clamp(2rem,5vw,4.5rem)!important;padding-right:clamp(2rem,5vw,4.5rem)!important}
+  .home main > .block--tint > .rad{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gap);align-items:stretch;padding:0;margin:0}
+  .home main > .block--tint > .rad .rad-bild{margin:0;align-self:stretch}
+  .home main > .block--tint > .rad .rad-bild img{width:100%;height:auto;aspect-ratio:463/527;object-fit:cover}
+  .home main > .rad:not(.rad--cover) .rad-bild img{width:100%;height:auto;aspect-ratio:463/527;object-fit:cover}
+  /* Din stund: samma kolumner, den stora bilden fyller bildkolumnen, den runda ligger över hörnet */
+  .home main > .stund{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--gap)}
+  .stund-bilder{aspect-ratio:auto;min-height:0}
+  .stund-stor{position:relative!important;top:auto;right:auto;width:100%;height:auto;aspect-ratio:463/527;border-radius:var(--r)}
+  .stund-liten{left:-12%;bottom:-6%;width:40%}
+}
+/* rättning: en gemensam bildbredd så att alla fyra bilder blir exakt lika stora */
+@media (min-width:761px){
+  :root{--bildbredd:calc((100% - var(--gap)) * .45)}
+  .home main > .rad:not(.rad--cover){grid-template-columns:var(--bildbredd) minmax(0,1fr)!important}
+  .home .utb-lyft{grid-template-columns:minmax(0,1fr) var(--bildbredd)!important;align-items:center!important}
+  .home main > .stund{grid-template-columns:minmax(0,1fr) var(--bildbredd)!important}
+  .home main > .block--tint > .rad{grid-template-columns:minmax(0,1fr) var(--bildbredd)!important;align-items:center}
+  .home .utb-lyft-bild{align-self:center!important;min-height:0!important}
+  .home .utb-lyft-bild img{position:static!important;width:100%;height:auto!important;aspect-ratio:463/527!important;object-fit:cover}
+  .home main > .block--tint > .rad .rad-bild{align-self:center}
+}
+
+/* ===== Ett kantavstånd för allt innehåll, på alla sidor =====
+   --sid: från webbläsarens kant till text och bilder, överallt.
+   Rutor står --kant in från kanten och har --inre som luft inuti, så att innehållet hamnar på samma linje. */
+:root{--inre:clamp(2rem,5vw,4.5rem);--sid:calc(var(--kant) + var(--inre))}
+main > :not(.hero){padding-left:var(--sid)!important;padding-right:var(--sid)!important}
+main > :is(.utb-lyft,.stund,.block--tint,.omkort,.akt,.rad--cover),.sub main > .block--green{padding-left:var(--inre)!important;padding-right:var(--inre)!important}
+main > * > :is(.rad,.kontakt-in,.sec-head,.paket,.manifest-list,.akt-grid,.usp){margin-left:0;margin-right:0}
+main > * > .rad{padding-left:0!important;padding-right:0!important}
+.foot{padding-left:var(--sid)!important;padding-right:var(--sid)!important}
+.foot > *{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+
+/* Kontakt: lika mycket luft under formuläret som ovanför */
+main > .kontakt:last-child{padding-bottom:var(--textluft)!important}
+
+/* Startsidan: varje bild fyller hela höjden bredvid texten, så att den har samma luft till rutans kant upptill och nertill.
+   Bilden i Varför fungerar som en ruta: samma avstånd till rutorna ovanför och under som rutorna har till varandra. */
+@media (min-width:761px){
+  .home main > .rad:not(.rad--cover),.home .utb-lyft,.home main > .stund,.home main > .block--tint > .rad{align-items:stretch!important}
+  .home main > .rad:not(.rad--cover) .rad-bild,.home .utb-lyft-bild,.home main > .block--tint > .rad .rad-bild,.home .stund-bilder{position:relative;align-self:stretch!important;min-height:26rem!important;margin:0}
+  .home main > .rad:not(.rad--cover) .rad-bild img,.home .utb-lyft-bild img,.home main > .block--tint > .rad .rad-bild img,.home .stund-stor{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+  .home main > .rad:not(.rad--cover) .rad-text,.home main > .block--tint > .rad .rad-text,.home .stund-text,.home .utb-lyft-text{align-self:center}
+  .home .stund-liten{z-index:1}
+}
+main > .kontakt:last-child{padding-bottom:calc(var(--textluft) - var(--mellan))!important}
+
+/* Det här utgår vi från (Metoden): smörgult fält med sex vita kort, alla likadana */
+main > .manifest{background:#F3E4A6}
+.manifest-list li:nth-child(n){background:#fff;border-color:transparent;box-shadow:0 18px 40px -32px rgba(34,34,34,.45)}
+.manifest-list li::before{background:#468747}
+/* rättning: vitt avsnitt (rutan ovanför är smörgul, rutan under ljusgrön), sex likadana ljusgröna kort */
+main > .manifest{background:#fff}
+.manifest-list li:nth-child(n){background:#EEF5E6;box-shadow:none}
+
+/* ===== Mobilanpassning ===== */
+@media (max-width:760px){
+  /* mindre sidoluft i mobilen så att innehållet får plats även på smala telefoner (320 px) */
+  :root{--inre:1.25rem}
+  /* knappar och långa ord får brytas i stället för att sticka ut */
+  .btn,.omkort .btn--line{white-space:normal;text-align:center;line-height:1.2;padding-top:.7rem;padding-bottom:.7rem}
+  main .btn{max-width:100%}
+  .kontakt-list a,.kontakt-list li{overflow-wrap:anywhere;min-width:0}
+  .kontakt-person{flex-wrap:wrap}
+  .kontakt-person > *{min-width:0}
+  .faq .acc,.faq details{max-width:100%;min-width:0}
+  .acc summary{overflow-wrap:anywhere}
+  .stund-tillfallen{max-width:100%}
+  /* länkar i sidfoten och textlänkar blir lättare att träffa med fingret */
+  .foot nav{gap:.1rem}
+  .foot nav a{display:inline-block;padding:.55rem 0}
+  .foot a[href^="tel"],.foot a[href^="mailto"]{display:inline-block;padding:.45rem 0}
+  .kontakt-list a,.akt a,.utb-cta a:not(.btn){display:inline-block;padding:.5rem 0}
+  /* ledarkortet i öppningen: läsbar etikett */
+  .hero-kort-text small{font-size:.68rem}
+  /* rubriker och text */
+  h2{overflow-wrap:break-word;hyphens:auto}
+}
+@media (max-width:360px){
+  .hero-kort{max-width:calc(100% - 2rem)}
+  .stund-tillfallen li{font-size:.85rem;padding:.4rem .8rem}
+}
+
+/* Mobil: kortare texter. Mindre viktiga stycken döljs och långa kortbeskrivningar kortas till några rader. */
+@media (max-width:760px){
+  .mobil-dold{display:none!important}
+  .folk li p,.rows li > p,.tj .rows p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+  .delar li p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+}
+
+/* ===== Bild bredvid text, på alla sidor: bilden fyller hela radens höjd och står som en ruta,
+   med samma avstånd (--kant) ovanför och under som rutorna har till varandra. ===== */
+@media (min-width:761px){
+  main > .rad:not(.rad--cover):has(> .rad-bild),main > * > .rad:has(> .rad-bild),.tj-intro:has(img){align-items:stretch!important}
+  main .rad:not(.rad--cover) > .rad-bild{position:relative;align-self:stretch!important;min-height:22rem;margin:0}
+  main .rad:not(.rad--cover) > .rad-bild img{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+  main .rad:not(.rad--cover) > .rad-text{align-self:center}
+}
+main > .rad:not(.rad--cover):has(> .rad-bild){padding-top:0!important;padding-bottom:0!important}
+.sub main > .hero + .rad:has(> .rad-bild){margin-top:var(--kant)!important;padding-top:0!important}
+/* Metoden: det vita avsnittet med korten får samma luft som andra vita textavsnitt (70 px till rutorna runt om) */
+main > .manifest{padding-top:calc(var(--textluft) - var(--mellan))!important;padding-bottom:calc(var(--textluft) - var(--mellan))!important}
+
+/* Tjänster och Om oss: alla kort i samma färg, inget rutmönster */
+.tj .rows > li:nth-child(n),.folk li:nth-child(n){background:#FBF6E3;border-color:transparent}
+@media (max-width:760px){
+  /* Startsidans paket: rubrik, kort undertitel och punkterna räcker i mobilen */
+  .paket-kort > p:not(.paket-tag):not(.paket-sub){display:none}
+  /* Bli ledare: introtexten kortas till tre rader */
+  .utb-lyft-text > p:not(.label){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
+
+/* ===== Filmen: Metoden på en minut (startsidan) ===== */
+main > .film{padding-top:calc(var(--textluft) - var(--mellan))!important;padding-bottom:calc(var(--textluft) - var(--mellan))!important;background:#fff}
+.film .sec-head{text-align:center;margin:0 auto clamp(1.6rem,3vw,2.4rem);max-width:40rem}
+.film .sec-head p{margin:.6rem auto 0;color:var(--ink-2)}
+.film-ram{position:relative;max-width:54rem;margin-inline:auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#EEF5E6;box-shadow:0 30px 60px -40px rgba(34,34,34,.5)}
+.film-ram iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-start{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+.film-start img{width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease)}
+.film-start::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(34,34,34,.25),rgba(34,34,34,0) 45%)}
+.film-knapp{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:clamp(4.2rem,8vw,5.6rem);aspect-ratio:1;border-radius:50%;background:#468747;box-shadow:0 0 0 .6rem rgba(255,255,255,.55);transition:scale .3s var(--ease),background .3s}
+.film-knapp svg{width:42%;fill:#fff;translate:6% 0}
+.film-tid{position:absolute;left:1rem;bottom:1rem;z-index:1;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.88);font:600 .85rem/1 var(--font);color:#222}
+.film-start:hover img{scale:1.03}
+.film-start:hover .film-knapp,.film-start:focus-visible .film-knapp{scale:1.08;background:#3d763e}
+.film-start:focus-visible{outline:3px solid #468747;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.film-start img,.film-knapp{transition:none}}
+
+/* Vita rader med bild (Varför på startsidan, första raden på Metoden): bilden får samma avstånd till rutorna ovanför och under
+   som bilderna inne i rutorna har till rutans kant (--inre). Bilden blir lägre, texten står kvar i mitten. */
+main > .rad:not(.rad--cover):has(> .rad-bild){padding-top:calc(var(--inre) - var(--mellan))!important;padding-bottom:calc(var(--inre) - var(--mellan))!important}
+@media (min-width:761px){main .rad:not(.rad--cover) > .rad-bild{min-height:18rem}}
+main > .rad:not(.rad--cover):has(> .rad-bild){padding-top:calc(var(--inne) - var(--mellan))!important;padding-bottom:calc(var(--inne) - var(--mellan))!important}
+.sub main > .hero + .rad:has(> .rad-bild){margin-top:var(--mellan)!important;padding-top:calc(var(--inne) - var(--mellan))!important}
+
+/* Ett mått för luften runt vita avsnitt, med eller utan bild: samma som luften inne i rutorna */
+:root{--textluft:var(--inne)}
+/* Citatet är vit text: samma luft runt om som andra vita avsnitt */
+main > .citat{padding-top:calc(var(--inne) - var(--mellan))!important;padding-bottom:calc(var(--inne) - var(--mellan))!important}
+
+/* ===== Förslagen från analysen ===== */
+/* 1. Så går ett pass till och Tre sätt att börja: rundade rutor som alla andra färgfält */
+main > :is(#passet,.paket-sec){margin-left:var(--kant)!important;margin-right:var(--kant)!important;padding-left:var(--inre)!important;padding-right:var(--inre)!important;border-radius:var(--r)}
+.home main > .hero + #passet{margin-top:var(--mellan)!important}
+/* 2. Tre sätt att börja: krämfärgad ruta med vita kort, så att startsidan inte får fyra ljusgröna fält */
+main > .paket-sec{background:#FBF6E3!important}
+.paket-sec .paket-kort{background:#fff}
+/* 3. Kort prova på-ruta på Tjänster och Frågor */
+main > .provakort{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.2rem var(--gap);margin-left:var(--kant)!important;margin-right:var(--kant)!important;padding:var(--inne) var(--inre)!important;border-radius:var(--r);background:#EEF5E6}
+.provakort h2{margin:0;font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.provakort h2 em{font-style:normal;color:#468747;display:block}
+.provakort p{margin:.6rem 0 0;color:var(--ink-2)}
+@media (max-width:760px){main > .provakort{grid-template-columns:minmax(0,1fr);justify-items:start}}
+/* 4. Ledarutbildning: båda korten likadana */
+.utb-cols > div:nth-child(n){background:#FBF6E3;border:0}
+/* 5. Tjänster: smalare bild och större text bredvid, så att raden inte känns tom */
+@media (min-width:761px){
+  .tj-intro{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;align-items:center;gap:var(--gap)}
+  .tj-intro img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+  .tj-intro p{font-size:clamp(1.35rem,2.1vw,1.85rem)!important;max-width:26ch!important}
+}
+/* Din stund: den runda bilden sticker inte ut under bildkanten, så luften nertill blir lika stor som upptill */
+@media (min-width:761px){.home .stund-liten{bottom:0}}
+/* Vi som ligger bakom: samma luft inuti som övriga rutor */
+main > .omkort{padding-top:var(--inne)!important;padding-bottom:var(--inne)!important}
+
+/* Startsidan: Så går ett pass till tillbaka som helt band, så att öppningsbildens smörgula toning går rakt över i det */
+.home main > #passet{margin-left:0!important;margin-right:0!important;padding-left:var(--sid)!important;padding-right:var(--sid)!important;border-radius:0}
+.home main > .hero + #passet{margin-top:0!important}
+
+/* Filmen ligger nu i Så går ett pass till: under stegen, före knappen */
+#passet .film--inne{width:100%;margin:clamp(2rem,4vw,3rem) auto clamp(1.6rem,3vw,2.2rem)}
+#passet .film--inne .film-ram{max-width:46rem}
+/* Tre sätt att börja: vitt avsnitt med krämfärgade kort (rutan efter, Din stund, är smörgul) */
+main > .paket-sec{background:#fff!important;border-radius:0;padding-top:calc(var(--inne) - var(--mellan))!important;padding-bottom:calc(var(--inne) - var(--mellan))!important}
+.paket-sec .paket-kort{background:#FBF6E3;border-color:transparent}
+/* Så går ett pass till: knappen lite närmare filmen */
+#passet .film--inne{margin-bottom:1.1rem}
+#passet .film--inne + .btn,#passet .film--inne ~ .btn{margin-top:0}
+#passet .film--inne{margin-bottom:calc(1.5rem - var(--gap))}
+/* Så går ett pass till: filmen lite närmare stegen */
+#passet .film--inne{margin-top:calc(2.5rem - var(--gap))}
+#passet .film--inne{margin-bottom:calc(2.1rem - var(--gap))}
+#passet .film--inne{margin-top:calc(3.1rem - var(--gap))}
+#passet .film--inne{margin-bottom:calc(2.6rem - var(--gap))}
+
+/* ===== UX-genomgång 1–3 ===== */
+/* 1. Öppningen: en rad om vem det är för, en huvudknapp och en enkel textlänk */
+.hero-for{margin:0 0 .9rem!important;font-size:.82rem!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff!important;opacity:.95;max-width:none!important}
+.hero-lank{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;padding:.7rem .2rem;border-bottom:1.5px solid rgba(255,255,255,.55)}
+.hero-lank:hover{border-color:#fff}
+.hero-lank span{transition:translate .25s ease}
+.hero-lank:hover span{translate:0 3px}
+.hero--full .actions{align-items:center;gap:1.4rem}
+
+/* 2. Startsidan: bara "Prova på" är en fylld grön knapp. Övriga knappar är gröna konturer, så att huvudvalet syns direkt */
+.home main a.btn:not([href*="Prova%20p"]){background:transparent!important;color:#468747!important;border:1.5px solid #468747!important;box-shadow:none!important}
+.home main a.btn:not([href*="Prova%20p"]):hover{background:#468747!important;color:#fff!important}
+/* Andra valet i ledarrutan blir en textlänk, så att två likadana knappar inte står bredvid varandra */
+.home .utb-lyft a.btn--line{border:0!important;padding-inline:.2rem!important;text-decoration:underline;text-underline-offset:4px}
+.home .utb-lyft a.btn--line:hover{background:transparent!important;color:#2f6a30!important}
+
+/* 3. Förtroende tidigt: krämfärgad ruta med citat och fyra belägg */
+main > .fortroende{margin-left:var(--kant)!important;margin-right:var(--kant)!important;margin-top:var(--mellan);padding:var(--inne) var(--inre)!important;border-radius:var(--r);background:#FBF6E3;text-align:center}
+.fortroende-citat{margin:0 auto}
+.fortroende-citat p{margin:0 auto;max-width:24ch;font-family:var(--head);font-weight:700;letter-spacing:-.045em;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.12;color:var(--ink)}
+.fortroende-citat em{font-style:normal;color:#468747}
+.fortroende-citat footer{margin-top:1.1rem;color:var(--ink-2);font-size:.95rem}
+.fortroende-lista{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:clamp(1.6rem,3vw,2.2rem) 0 0;border-top:1px solid rgba(70,135,71,.22);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem var(--gap)}
+.fortroende-lista li{display:grid;gap:.3rem;justify-items:center;align-content:start}
+.fortroende-lista strong{font-family:var(--head);font-weight:700;letter-spacing:-.03em;font-size:1.05rem;line-height:1.2;color:var(--ink);max-width:16ch}
+.fortroende-lista span,.fortroende-lista a{font-size:.9rem;color:var(--ink-2)}
+.fortroende-lista a{color:#468747;font-weight:600;text-underline-offset:3px}
+@media (max-width:900px){.fortroende-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.fortroende-lista{grid-template-columns:minmax(0,1fr)}}
+/* Bli ledare: Anmäl intresse tillbaka som riktig konturknapp med samma luft som knappen bredvid */
+.home .utb-lyft a.btn--line{border:1.5px solid #468747!important;text-decoration:none;padding:.85rem 1.7rem!important}
+.home .utb-lyft a.btn{padding:.85rem 1.7rem!important}
+.home .utb-lyft a.btn--line:hover{background:#468747!important;color:#fff!important}

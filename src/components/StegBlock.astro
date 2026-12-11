@@ -1,0 +1,20 @@
+---
+// Grönt block: så går ett pass till, i tre steg
+interface Props { cta?: boolean }
+const { cta = false } = Astro.props;
+const steg = [
+  ['Landa', 'Vi börjar stilla. Med enkla rörelser känner vi in var vi befinner oss och landar i kroppen.'],
+  ['Skapa', 'Minst två kreativa praktiker med rörelse, rytm, text, färg, form eller berättande. Det som blir på pappret spelar ingen roll.'],
+  ['Vila', 'En kort avslappning och en stund att uppmärksamma hur det känns nu. Ingen behöver berätta något högt.'],
+];
+---
+<section class="block block--green" id="passet">
+  <h2>Så går ett pass till</h2>
+  <ol class="steg">
+    {steg.map(([t, p], i) => (
+      <li class="rv"><span class="steg-nr">{i + 1}</span><h3>{t}</h3><p>{p}</p></li>
+    ))}
+  </ol>
+  <slot />
+  {cta && <a class="btn btn--dark" href="/metoden">Läs mer om metoden</a>}
+</section>

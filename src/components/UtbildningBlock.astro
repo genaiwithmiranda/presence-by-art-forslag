@@ -1,0 +1,25 @@
+---
+// Startsidan: ledarutbildningen lyft till ett eget färgfält högt upp, med fakta och två vägar vidare
+const fakta = [
+  ['Cirka 140 timmar', 'i tre delar'],
+  ['Zoom och på plats', 'kvällar, dagar och helger'],
+  ['Handledning', 'gratis under första året'],
+  ['Nätverk', 'av kollegor och lärare'],
+];
+---
+<section class="utb-lyft" id="ledarutbildning">
+  <div class="utb-lyft-text">
+    <p class="label">Ledarutbildning</p>
+    <h2>Bli ledare i <em>Presence by Art</em></h2>
+    <p>En praktisk och teoretisk utbildning för dig som vill leda egna grupper i kreativ mindfulness. Du lär dig planera, anpassa och leda pass för människor med olika förutsättningar och behov.</p>
+    <ul class="utb-lyft-fakta">
+      {fakta.map(([rubrik, text]) => <li class="rv"><strong>{rubrik}</strong><span>{text}</span></li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn" href="/utbildning">Läs om utbildningen</a>
+      <a class="btn btn--line" href="/kontakt?arende=Anm%C3%A4lan%20till%20ledarutbildningen">Anmäl intresse</a>
+    </div>
+    <p class="utb-lyft-info">Vill du veta mer först? <a href="/kontakt?arende=Infotr%C3%A4ff%20via%20Zoom">Kom på en infoträff via Zoom</a></p>
+  </div>
+  <figure class="utb-lyft-bild rv"><img loading="lazy" src="https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000331-1f0ed1f0ef/IMG_1284.jpeg?ph=6b6981a89d" alt="Orange målning med ringar, hjärtan och ordet flow"></figure>
+</section>

@@ -1,0 +1,17 @@
+---
+// Sidhuvud för undersidor: bild (eller tyst video som rullar i bakgrunden) med vit text och samma smörgula toning nerifrån som på startsidan
+interface Props { label: string; title: string; lead?: string; image: string; alt?: string; video?: string }
+const { label, title, lead, image, alt = '', video } = Astro.props;
+---
+<section class="hero hero--full hero--page">
+  <div class="hero-text">
+    <p class="label">{label}</p>
+    <h1>{title}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+  <figure class="hero-bild">
+    {video
+      ? <video class="hero-video" src={video} poster={image} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      : <img src={image} alt={alt} fetchpriority="high">}
+  </figure>
+</section>

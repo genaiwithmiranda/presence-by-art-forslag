@@ -1,0 +1,16 @@
+---
+// En röst, stor och ensam. Standard: Kronofogden. Kan få annat citat via props.
+interface Props { text?: string; em?: string; efter?: string; vem?: string }
+const {
+  text = 'Tack för den absolut ',
+  em = 'bästa friskvårdsaktivitet',
+  efter = ' som jag någonsin gjort!',
+  vem = 'Gudrun Nystedt, teamchef på Kronofogden, Verkställigheten i Sundsvall',
+} = Astro.props;
+---
+<section class="sec citat">
+  <blockquote class="rv">
+    <p>{text}<em>{em}</em>{efter}</p>
+    <footer>{vem}</footer>
+  </blockquote>
+</section>

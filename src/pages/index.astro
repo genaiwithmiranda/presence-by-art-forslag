@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import StegBlock from '../components/StegBlock.astro';
+import Rad from '../components/Rad.astro';
+import Bakom from '../components/Bakom.astro';
+import UtbildningBlock from '../components/UtbildningBlock.astro';
+import Paket from '../components/Paket.astro';
+import ProvaPa from '../components/ProvaPa.astro';
+import Citat from '../components/Citat.astro';
+import Stund from '../components/Stund.astro';
+import Film from '../components/Film.astro';
+import Fortroende from '../components/Fortroende.astro';
+---
+<Base title="Presence by Art – kreativ mindfulness" description="Presence by Art är en lättsam hälsometod där ni skapar tillsammans utan krav på prestation. Workshops, kurser, föreläsningar och ledarutbildning." home>
+<Hero />
+<StegBlock cta><Film inne /></StegBlock>
+<Rad title="Varför Presence by Art?" image="https://images.pexels.com/photos/6925185/pexels-photo-6925185.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Vuxna som sitter runt ett bord och målar blommor i akvarell" href="/metoden" cta="Läs om metoden" points={['Utan krav på prestation', 'Anpassas efter gruppen', 'Friskvårdsbidrag gäller']}>
+  <p>Vi lägger det som skaver och oroar åt sidan en stund. Tankarna tystnar och tiden upphör. Efteråt är vi lugna, fyllda av livsenergi och har fått en hälsosam distans till det som oroar.</p>
+</Rad>
+<Fortroende />
+<UtbildningBlock />
+<Paket />
+<Stund />
+<ProvaPa />
+<Citat text="En kväll med Presence by Art blev startskottet för mig att " em="upptäcka min energi igen" efter="." vem="Johanna Bergström, lärare på Forsa folkhögskola" />
+<Bakom />
+</Base>

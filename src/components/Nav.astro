@@ -1,0 +1,18 @@
+---
+// Svävande meny: logga, alla sidor i en samlad rundad remsa och knappen Prova på
+const links = [
+  ['/metoden', 'Metoden'], ['/tjanster', 'Tjänster'], ['/utbildning', 'Ledarutbildning'],
+  ['/forskning', 'Forskning'], ['/fragor', 'Frågor'], ['/om', 'Om oss'], ['/kontakt', 'Kontakt'],
+];
+---
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Presence by Art, till startsidan">
+    <svg class="logo logo--nav" data-logo viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+    <span>Presence by Art</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Huvudmeny">
+    {links.map(([h, t]) => <a href={h}>{t}</a>)}
+  </nav>
+  <a class="btn btn--small nav-cta" href="/kontakt?arende=Prova%20p%C3%A5">Prova på</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Meny</button>
+</header>

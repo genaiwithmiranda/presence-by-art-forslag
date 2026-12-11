@@ -1,0 +1,14 @@
+---
+// Bild och text sida vid sida. "flip" lägger bilden till höger. "cover" gör bilden till bakgrund med vit text.
+interface Props { title: string; image: string; alt?: string; flip?: boolean; small?: boolean; cover?: boolean; href?: string; cta?: string; points?: string[] }
+const { title, image, alt = '', flip = false, small = false, cover = false, href, cta, points = [] } = Astro.props;
+---
+<section class:list={['rad', { 'rad--flip': flip, 'rad--small': small, 'rad--cover': cover }]}>
+  <figure class="rad-bild rv"><img loading="lazy" src={image} alt={alt}></figure>
+  <div class="rad-text">
+    <h2>{title}</h2>
+    <slot />
+    {points.length > 0 && <ul class="checks checks--rorelse rv">{points.map((p) => <li>{p}</li>)}</ul>}
+    {href && <a class="btn" href={href}>{cta}</a>}
+  </div>
+</section>

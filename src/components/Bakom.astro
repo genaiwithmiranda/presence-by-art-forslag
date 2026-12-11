@@ -1,0 +1,18 @@
+---
+// Startsidan: kort rad om de tre som skapade metoden. Små porträtt, en mening och länk till Om oss.
+const folk = [
+  { namn: 'Lisette Boman', bild: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000266-8de6e8de72/Ska%CC%88rmavbild%202021-05-11%20kl.%2015.25.47.jpeg?ph=6b6981a89d' },
+  { namn: 'Eva Modin', bild: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000062-b28aab28ac/Eva%202%20-38.jpg?ph=6b6981a89d' },
+  { namn: 'Malin Frisk', bild: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000032-53fe553fe7/Ska%CC%88rmavbild%202020-03-19%20kl.%2011.17.01.png?ph=6b6981a89d' },
+];
+---
+<section class="omkort rv">
+  <ul class="omkort-folk">
+    {folk.map(({ namn, bild }) => <li><img loading="lazy" src={bild} alt={`Porträtt av ${namn}`}></li>)}
+  </ul>
+  <div class="omkort-text">
+    <h2>Vi som ligger bakom</h2>
+    <p>Metoden växte fram ur många år med teater, dans, färg och form. I dag drivs och utvecklas den av Lisette Boman.</p>
+  </div>
+  <a class="btn btn--line omkort-knapp" href="/om">Mer om oss</a>
+</section>

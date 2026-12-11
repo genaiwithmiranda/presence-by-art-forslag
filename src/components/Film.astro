@@ -1,0 +1,47 @@
+---
+// Startsidan: kundens egen film "Presence by Art in one minute" från YouTube.
+// Stillbild med spelknapp. YouTube laddas först när man klickar (youtube-nocookie).
+const id = 'Csjrb0h5nGE';
+interface Props { inne?: boolean }
+const { inne = false } = Astro.props;
+---
+{inne ? (
+  <div class="film film--inne" id="film">
+    <div class="film-ram rv" data-film={id}>
+      <button class="film-start" type="button" aria-label="Spela filmen Presence by Art in one minute">
+        <img loading="lazy" src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="">
+        <span class="film-knapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="film-tid" aria-hidden="true">Se ett pass på 1 minut</span>
+      </button>
+    </div>
+  </div>
+) : (
+<section class="film" id="film">
+  <header class="sec-head rv">
+    <h2>Metoden på <em>en minut</em></h2>
+    <p>Se hur ett pass kan se ut, med rörelse, färg och skapande tillsammans.</p>
+  </header>
+  <div class="film-ram rv" data-film={id}>
+    <button class="film-start" type="button" aria-label="Spela filmen Presence by Art in one minute">
+      <img loading="lazy" src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="">
+      <span class="film-knapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="film-tid" aria-hidden="true">1 min</span>
+    </button>
+  </div>
+</section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.film-ram').forEach((ram) => {
+    const knapp = ram.querySelector('.film-start');
+    knapp?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${ram.dataset.film}?autoplay=1&rel=0&modestbranding=1`;
+      f.title = 'Presence by Art in one minute';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      ram.replaceChildren(f);
+      ram.classList.add('spelar');
+    });
+  });
+</script>

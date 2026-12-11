@@ -1,0 +1,23 @@
+---
+// Sidfot i kolumner
+const cols = [
+  ['Tjänster', [['/tjanster', 'För företag'], ['/tjanster?for=privat', 'För privatpersoner'], ['/kontakt?arende=Prova%20p%C3%A5', 'Prova på']]],
+  ['Metoden', [['/metoden', 'Så går ett pass till'], ['/forskning', 'Forskning'], ['/fragor', 'Frågor och svar']]],
+  ['Ledarutbildning', [['/utbildning', 'Om utbildningen'], ['/kontakt?arende=Infotr%C3%A4ff%20via%20Zoom', 'Infoträff via Zoom'], ['/kontakt?arende=Anm%C3%A4lan%20till%20ledarutbildningen', 'Anmäl intresse']]],
+  ['Om oss', [['/om', 'Vi som ligger bakom'], ['/kontakt', 'Kontakt']]],
+];
+---
+<footer class="foot">
+  <div class="foot-brand">
+    <a class="brand" href="/"><svg class="logo logo--nav" data-logo viewBox="0 0 1000 1000" aria-hidden="true"></svg><span>Presence by Art</span></a>
+    <p>Skapa hälsa och glädje med Presence by Art.</p>
+    <p><a href="tel:+46703083453">070-308 34 53</a><br><a href="mailto:info@presencebyart.se">info@presencebyart.se</a></p>
+  </div>
+  {cols.map(([h, ls]) => (
+    <nav aria-label={h}>
+      <h2>{h}</h2>
+      {ls.map(([href, t]) => <a href={href}>{t}</a>)}
+    </nav>
+  ))}
+  <p class="foot-small">© Filibom AB</p>
+</footer>

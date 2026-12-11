@@ -1,0 +1,21 @@
+---
+// Tre bildkort med fler vägar in
+const kort = [
+  { href: '/tjanster?for=privat', title: 'En stund tillsammans', text: 'Möhippa, födelsedag eller en kväll med vänner.', img: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000069-7410374106/Dans%20ofokus%202.jpg?ph=6b6981a89d' },
+  { href: '/kontakt?arende=Prova%20p%C3%A5', title: 'Prova på', text: 'Jag kommer ut till er. Ni betalar bara resan.', img: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000073-ad8bbad8be/Skrattande%20Malin%20copy2.jpg?ph=6b6981a89d' },
+  { href: '/utbildning', title: 'Infoträff via Zoom', text: 'Hör om metoden och ledarutbildningen.', img: 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/200000329-ccf37ccf3b/IMG_1288.jpeg?ph=6b6981a89d' },
+];
+---
+<section class="sec flersatt">
+  <header class="sec-head">
+    <h2>Fler sätt att möta <em>Presence by Art</em></h2>
+  </header>
+  <ul class="bildkort">
+    {kort.map((k) => (
+      <li class="rv"><a href={k.href}>
+        <img loading="lazy" src={k.img} alt="">
+        <span><strong>{k.title}</strong>{k.text}</span>
+      </a></li>
+    ))}
+  </ul>
+</section>

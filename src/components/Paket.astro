@@ -1,0 +1,28 @@
+---
+// Tre tjänstekort med tid, innehåll och knapp
+const paket = [
+  { tag: 'Ett tillfälle', title: 'Workshop', sub: 'Något roligt tillsammans', tid: '1,5–3 h', text: 'Väcker kreativiteten, sänker stressen och övar upp förmågan att fokusera.', points: ['8–20 personer', 'Kreativa aktiviteter', 'Rörelse, andning och avslappning', 'Vi kommer till er'], href: '/kontakt?arende=Workshop%20f%C3%B6r%20f%C3%B6retag', cta: 'Be om offert' },
+  { tag: 'Flera tillfällen', title: 'Längre kurs', sub: 'Närvaro behöver tränas', tid: '4–10 ggr', text: 'Ett alternativ till fysisk aktivitet, yoga eller meditation, och en del av hälsoarbetet.', points: ['1 h 45 min per tillfälle', '5–10 personer', 'Förebyggande eller rehabiliterande', 'Anpassas efter gruppen'], href: '/kontakt?arende=Kurs%20f%C3%B6r%20f%C3%B6retag', cta: 'Be om offert', hi: true },
+  { tag: 'För många på en gång', title: 'Föreläsning', sub: 'Hälsa och närvaro', tid: '45–90 min', text: 'Om varför förmågan att fokusera gör så gott och om andningens betydelse.', points: ['Interaktiv', 'Fokus och andning', 'Glädje och nyfikenhet'], href: '/kontakt?arende=F%C3%B6rel%C3%A4sning', cta: 'Boka en föreläsning' },
+];
+---
+<section class="sec paket-sec">
+  <header class="sec-head">
+    <h2>Tre sätt att <em>börja</em></h2>
+    <p>Arrangeras för företag, myndigheter, skolor och organisationer.</p>
+  </header>
+  <ul class="paket">
+    {paket.map((p) => (
+      <li class:list={['paket-kort', 'rv', { 'paket-kort--hi': p.hi }]}>
+        <span class="paket-tid">{p.tid}</span>
+        <p class="paket-tag">{p.tag}</p>
+        <h3>{p.title}</h3>
+        <p class="paket-sub">{p.sub}</p>
+        <p>{p.text}</p>
+        <ul class="checks">{p.points.map((x) => <li>{x}</li>)}</ul>
+        <a class="btn btn--full" href={p.href}>{p.cta}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="sec-note"><a class="link" href="/tjanster">Se alla tjänster, även för privatpersoner</a></p>
+</section>

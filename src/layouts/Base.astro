@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Sidfot from '../components/Sidfot.astro';
+interface Props { title: string; description: string; home?: boolean }
+const { title, description, home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body class={home ? 'home' : 'sub'}>
+<a class="skip" href="#top">Hoppa till innehållet</a>
+<Nav />
+<main id="top">
+<slot />
+</main>
+<Sidfot />
+<script>
+  import '../scripts/site.js';
+</script>
+</body>
+</html>

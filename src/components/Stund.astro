@@ -1,0 +1,20 @@
+---
+// Startsidan: Din stund, din tid – för privatpersoner. Text och tillfällen till vänster, ett litet bildkollage till höger.
+const cdn = 'https://6b6981a89d.clvaw-cdnwnd.com/0bd91a90ba950cb8a706d0f82c733c02/';
+const tillfallen = ['Möhippa', 'Födelsedag', 'Kväll med vänner', 'Kurs för dig själv'];
+---
+<section class="stund">
+  <div class="stund-text">
+    <p class="label">För privatpersoner</p>
+    <h2>Din stund, <em>din tid</em></h2>
+    <p>Med vänner eller för dig själv, i en grupp där du får vila i glädje, kreativitet och ditt eget andetag.</p>
+    <ul class="stund-tillfallen">
+      {tillfallen.map((t) => <li>{t}</li>)}
+    </ul>
+    <a class="btn" href="/tjanster?for=privat">Tjänster för privatpersoner</a>
+  </div>
+  <div class="stund-bilder rv" aria-hidden="true">
+    <img class="stund-stor" loading="lazy" src={`${cdn}200000175-653a3653a6/AdobeStock_117803533.jpeg?ph=6b6981a89d`} alt="">
+    <img class="stund-liten" loading="lazy" src={`${cdn}200000333-967c2967c4/IMG_7782.jpeg?ph=6b6981a89d`} alt="">
+  </div>
+</section>
