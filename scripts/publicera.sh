@@ -2,8 +2,8 @@
 # Bygger sajten för GitHub Pages och lägger den färdiga sajten på grenen gh-pages.
 # Kör från projektmappen: npm run publicera
 set -euo pipefail
-REPO=$(basename "$(git rev-parse --show-toplevel)")
 ORIGIN=$(git remote get-url origin)
+REPO=$(basename "$ORIGIN" .git)
 UT=$(mktemp -d)
 BASE_PATH="/$REPO" npx astro build --outDir "$UT"
 touch "$UT/.nojekyll"   # annars hoppar GitHub över mappen _astro
