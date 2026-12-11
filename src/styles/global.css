@@ -1464,3 +1464,19 @@ main > .fortroende{margin-left:var(--kant)!important;margin-right:var(--kant)!im
 .home .utb-lyft a.btn--line{border:1.5px solid #468747!important;text-decoration:none;padding:.85rem 1.7rem!important}
 .home .utb-lyft a.btn{padding:.85rem 1.7rem!important}
 .home .utb-lyft a.btn--line:hover{background:#468747!important;color:#fff!important}
+
+/* ===== Öppningen i mobil och surfplatta =====
+   Ledarkortet ligger inte längre och svävar under menyn utan sist i öppningen, under knappen.
+   Knappen är inte fullbredd, textlänken står bredvid eller under, och texten får lite skugga så den syns mot bilden. */
+@media (max-width:760px){
+  .home .hero--full{display:flex!important;flex-direction:column;justify-content:flex-end;gap:1.6rem;padding:7rem var(--pad) 1.6rem!important;min-height:100svh}
+  .home .hero--full .hero-bild{position:absolute;inset:0;z-index:0}
+  .home .hero--full .hero-text{position:relative!important;inset:auto!important;z-index:2;width:100%;max-width:34rem;padding:0!important;margin:0!important}
+  .home .hero--full .hero-text :is(h1,p,.hero-for){text-shadow:0 1px 14px rgba(20,30,15,.28)}
+  .hero-for{font-size:.7rem!important;letter-spacing:.09em;line-height:1.5;max-width:28ch!important}
+  .home .hero--full h1{margin-top:.2rem}
+  .home .hero--full .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin-top:1.4rem}
+  .home .hero--full .actions .btn{width:auto!important;flex:0 0 auto;padding:.85rem 1.5rem!important}
+  .hero-lank{padding:.4rem 0;font-size:.95rem}
+  .home .hero-kort{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;z-index:2;width:100%;max-width:26rem;margin:0!important;align-self:flex-start}
+}
